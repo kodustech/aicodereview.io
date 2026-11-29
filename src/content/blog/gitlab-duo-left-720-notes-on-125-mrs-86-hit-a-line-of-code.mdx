@@ -1,0 +1,102 @@
+---
+title: "GitLab Duo left 720 notes on 125 MRs. 86 hit a line of code."
+description: "720 GitLab Duo notes across 125 merged merge requests in five gitlab-org projects, and 86 of them anchored to a line of code. What the other 634 were, and why the number you report depends on where you draw the line."
+pubDate: 2026-11-29
+category: "explainer"
+tags: ["gitlab", "gitlabduo", "codereview", "metrics"]
+---
+
+I pointed the GitLab GraphQL API at five gitlab-org projects, pulled the 25 most recently merged merge requests from each, and read every note on all 125 of them. No token, no auth, one nested query per project. 2,260 notes came back. 720 of them were written by GitLab Duo.
+
+86 of those 720 sit on a line of code.
+
+That gap is the whole piece. On GitLab, "Duo commented on this merge request" is a much weaker statement than it sounds, and if you count notes to decide whether a reviewer is doing anything, you get a number that has very little to do with review.
+
+## The count depends entirely on where you draw the line
+
+A note object in GitLab carries a lot of things that are not findings. Agent session starts. Pipeline permission errors. The verdict note. A template that reads "I finished my review and found nothing to comment on" followed by three bullets. Only one shape is anchored to the diff: the note has a `position`, and `position.newLine` or `position.oldLine` is set.
+
+Sorting the 720 Duo notes by that test:
+
+| What the note is | Duo notes | Share |
+|---|---|---|
+| Anchored to a line of code | 86 | 11.9% |
+| Clean pass ("nothing to comment on") | 133 | 18.5% |
+| Agent session lifecycle | 211 | 29.3% |
+| Verdict or state change | 177 | 24.6% |
+| Review summary prose | 12 | 1.7% |
+| Error or permission message | 10 | 1.4% |
+| Other | 91 | 12.6% |
+
+Pull the two rows that represent actual review output and Duo's inline share is 86 of 219, or 39.3%. The other 61% of its review notes were clean passes. Every remaining row is orchestration.
+
+The same classifier over the 1,540 non-system notes that people wrote on the same merge requests puts human inline findings at 40.4%. The shape of a human's output and the shape of Duo's output are close once you restrict to review notes, and the difference in the headline numbers comes almost entirely from the orchestration around them.
+
+## A quarter of Duo's notes are state changes GitLab already tracks
+
+"approved this merge request" appears 128 times from Duo in this cohort. The same string appears 214 times from people. Every one of them, both arms, comes back with `system: true`.
+
+The flag follows the action. GitLab records an approval as a system note whoever produced it, which is honest bookkeeping, and it means a bot approval occupies timeline space without adding a line of review. If your audit counts notes to answer "was this merge request reviewed", that approval counts once and tells you nothing. I ran into the mirror image of this on GitHub, where a bot APPROVED review object is frequently an empty body with no reasoning attached, and the same mistake shows up in an AI reviewer that blocks a PR without naming the bug.
+
+## Two Duo features, one login
+
+GitLab's docs describe two things under the Duo name: [Code Review Flow](https://docs.gitlab.com/user/duo_agent_platform/flows/foundational_flows/code_review/troubleshooting/), the agentic version in the Duo Agent Platform, and [Duo Code Review](https://docs.gitlab.com/user/gitlab_duo/code_review/), the non-agentic version. Which one runs depends on your add-on and group settings. The non-agentic reviewer needs Premium or Ultimate plus the GitLab Duo Enterprise add-on, so "we're on GitLab" does not mean you have it.
+
+Both write into the same merge request timeline. In this cohort the session notes come from the agentic path, which emits "has started. You can view progress here" with a link to an agent session. The clean-pass notes and the inline findings come from the reviewer. When a session fails to start, the note is a raw error string in the timeline, and when a user lacks permission the note is a DCR4003 message pointing at the troubleshooting page. A naive note count reads all of it as review activity.
+
+## Two service accounts are 42% of Duo's footprint
+
+Of the 720 Duo notes, 418 came from the `GitLabDuo` login. The rest came from service accounts with a prefix: `duo-recommend-reviewers-gitlab-org` (120 notes), `duo-fix-ci-cd-pipeline-gitlab-org` (64), `duo-security-review-gitlab-org` (36), `duo-developer-gitlab-org` (18), and a few smaller ones.
+
+Filter on the login you can see in the UI and you measure 58% of the feature. This is the third time a vendor's bot identity turned out to be a family instead of one account, and it skews a per-project comparison because the service accounts are not distributed evenly. gitlab-runner's Duo traffic is heavy on pipeline fixes, gitaly's is mostly the reviewer, and the two look identical if you only count notes.
+
+## 27% of merge requests got a finding on a line
+
+Zooming out from notes to merge requests:
+
+- 90 of 125 (72%) have at least one Duo note
+- 84 (67%) have at least one Duo review note
+- 34 (27%) have at least one Duo finding anchored to a line
+- 124 (99%) have at least one non-system note from a person
+- 67 (54%) have at least one human inline finding
+
+"Duo touched this MR" is 72% and "Duo found something here" is 27%. Both are true statements about the same 125 merge requests, and only one of them belongs in a report.
+
+Per project, out of 25 merged merge requests each:
+
+| Project | Duo notes | Inline findings | MRs with a finding |
+|---|---|---|---|
+| gitlab-org/cli | 202 | 25 | 9 |
+| gitlab-org/gitaly | 167 | 29 | 11 |
+| gitlab-org/gitlab-runner | 197 | 11 | 8 |
+| gitlab-org/gitlab-pages | 154 | 21 | 6 |
+| gitlab-org/gitlab-ui | 0 | 0 | 0 |
+
+gitlab-ui deserves a note of its own. 25 merged merge requests, zero Duo notes. Pull only that project and you would conclude the feature doesn't exist. [gitaly!9330](https://gitlab.com/gitlab-org/gitaly/-/merge_requests/9330) is the other end of the distribution: 28 Duo notes, 11 of them on a line.
+
+## What this changes when you pick a reviewer for GitLab
+
+Most GitLab review tools can read a diff. What differs is what they write back to the merge request, and that's where a GitLab evaluation stops being a copy of a GitHub evaluation. In CodeRabbit's provider support matrix, the draft review row reads "native provider drafts" for GitHub and "held by CodeRabbit" for GitLab, with a 24 hour expiry on an unsubmitted draft. Direct merge and merge queue control are GitHub only.
+
+If you're shortlisting for a GitLab team, the [provider matrix and the GitLab-capable tools](https://aicodereview.io/blog/best-ai-code-review-tools-for-a-team-on-gitlab-2026/) are the comparison worth running, scored against the same standards as the rest of the directory. It covers Kodus, Baz, CodeAnt AI and Entelligence AI, which all list GitLab in their documented platforms, alongside GitLab Duo itself. Copilot code review is GitHub-only and drops off the shortlist.
+
+The metric to carry into that evaluation is anchored findings per merge request, not notes per merge request. Four steps:
+
+1. Count the notes where `position.newLine` or `position.oldLine` is not null. That's the finding count. Everything else is status.
+2. Print the same number for human reviewers on the same merge requests. Skip this control and you credit the bot with activity any reviewer generates.
+3. Keep the verdict note out of the finding count. It's a state change, not a review.
+4. Match bot identities by prefix, not exact login.
+
+## Reproducing it
+
+The query is one nesting: `project(fullPath: "...") { mergeRequests(state: merged, first: 25) { nodes { iid notes(first: 100) { nodes { body system resolvable resolved author { username } position { newPath newLine oldLine } } } } } }`.
+
+Two things bit me. `fullPath` has to be a string literal in the query body; passing it as a GraphQL variable typed `String!` fails with a type mismatch against `ID!`. And `DiffPosition` has no `headSha` field, so you can't tell from the note alone which revision it was anchored to. [The GraphQL API](https://docs.gitlab.com/api/graphql/) serves some queries without authentication, which is how this ran with no token at all.
+
+For a wider cohort you also want the resolvable count next to the resolved count, because resolve rate is not comparable across authors. [Duo's notes were resolvable 30.5% of the time](https://aicodereview.io/blog/only-30-of-gitlab-duos-review-notes-can-be-resolved/) against 52 to 69% for human notes in a larger sample, which is what makes its resolve percentage look so high. If you're measuring engagement rather than findings, the reply rate matters too: on the same merge requests, [a large share of what looks like human follow-up is agent-written](https://aicodereview.io/blog/your-review-threads-human-replies-are-38-agent-written/).
+
+## The limit of this number
+
+This is GitLab's own org. The merge requests I read were reviewed by the people who build Duo, and a team with a stricter review culture could plausibly produce a different mix. The classifier is regex-based on note bodies, so the 91 notes in the "other" row may hide a few soft findings, and 86 is a floor rather than a precise count. The [Azure DevOps audit surface](https://aicodereview.io/blog/best-ai-code-review-tools-for-azure-devops-2026/) taught me the same lesson from the other direction: what you can measure about a reviewer is decided by what the host lets you read.
+
+What I'd trust here is the shape. On GitLab, most of what an AI reviewer writes is not a review, and the only cheap way to see that on your own merge requests is to count the notes with a diff position.
