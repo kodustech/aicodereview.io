@@ -6,9 +6,9 @@ category: "guide"
 tags: ["open-source", "ai-code-review", "self-hosted", "byok", "agpl", "guide"]
 faq:
   - q: "What is the best open source AI code review tool?"
-    a: "Kodus is the most complete open-source option as of August 2026: AGPL-3.0 core, self-hosted via Docker or Helm, bring-your-own-key model support, and plain-language rules that sync from files like .cursorrules and CLAUDE.md. PR-Agent (MIT, community-maintained) is the best lightweight alternative if you want a simpler tool you wire up yourself."
+    a: "Kodus is the most complete open-source option as of August 2026: AGPL-3.0 core, self-hosted via Docker or Helm, bring-your-own-key model support, and plain-language rules, plus optional checks against files like .cursorrules and CLAUDE.md. PR-Agent (MIT, community-maintained) is the best lightweight alternative if you want a simpler tool you wire up yourself."
   - q: "Is PR-Agent still open source after Qodo?"
-    a: "Yes. In 2026 Qodo transferred PR-Agent to a community-owned GitHub organization (The-PR-Agent), and the project is MIT-licensed as of August 2026. It is now community-maintained and explicitly separate from Qodo's commercial Qodo Merge product, though Qodo sponsors the project."
+    a: "Yes. In 2026 Qodo transferred PR-Agent to a community-owned GitHub organization (The-PR-Agent), and the project is MIT-licensed as of August 2026. It is now community-maintained and explicitly separate from Qodo's main review product, though Qodo sponsors the project."
   - q: "Is CodeRabbit open source?"
     a: "No. CodeRabbit is closed-source SaaS; it offers self-hosting only on its custom-priced Enterprise plan, and self-hosting a closed binary is not the same as open source. You cannot read the code, audit the prompts, or run it without a commercial agreement."
   - q: "Can I run AI code review fully offline or air-gapped?"
@@ -52,7 +52,7 @@ Licenses and activity verified on GitHub, August 2026.
 
 | Tool | License | Stars (Aug 2026) | Platforms | Models | Deployment |
 |---|---|---|---|---|---|
-| [Kodus](https://github.com/kodustech/kodus-ai) | AGPL-3.0 (dual: `ee` files commercial) | ~1.3K | GitHub, GitLab, Bitbucket, Azure Repos | Any: Claude, GPT, Gemini, Llama, self-hosted OpenAI-compatible | Docker Compose, VM, Kubernetes/Helm; also cloud |
+| [Kodus](https://github.com/kodustech/kodus-ai) | AGPL-3.0 (dual: `ee` files commercial) | ~1.3K | [GitHub, GitLab, Bitbucket, Azure Repos, Forgejo](https://docs.kodus.io/en/how_to_use/overview) | Any: Claude, GPT, Gemini, Llama, self-hosted OpenAI-compatible | Docker Compose, VM, Kubernetes/Helm; also cloud |
 | [PR-Agent](https://github.com/The-PR-Agent/pr-agent) | MIT | ~12.5K | GitHub, GitLab, Bitbucket, Azure DevOps | OpenAI, Claude, and others via config | GitHub Action, CLI, self-hosted app |
 | [ai-review](https://github.com/Nikita-Filonov/ai-review) | Apache-2.0 | ~540 | GitHub, GitLab, Bitbucket (Cloud + Server), Azure DevOps, Gitea | OpenAI, Claude, Gemini, Ollama, Bedrock, OpenRouter, Azure OpenAI | CLI/CI; fully offline with Ollama |
 | [OpenReview](https://github.com/vercel-labs/openreview) | None published (see caveat) | ~1.5K | GitHub | Vercel AI SDK providers | Self-hosted Next.js app on Vercel |
@@ -66,7 +66,7 @@ What sets it apart, all verifiable in the [repo](https://github.com/kodustech/ko
 
 - **Self-hosting is the product, not a concession.** Docker Compose for a quick start, generic VM installs, Kubernetes and OpenShift via Helm. No seat minimums, no sales call. Self-hosted instances send one anonymous daily heartbeat (aggregated counters, no code or identifiers), and you can disable it with an environment variable — the kind of telemetry disclosure you only get from open source.
 - **BYOK, radically.** Claude, GPT, Gemini, Llama, GLM, Kimi, or any OpenAI-compatible endpoint — including models you host yourself, which is how you get a fully air-gapped review pipeline. Zero markup: you pay your provider at list price, and a token-usage dashboard shows exactly where spend goes.
-- **Rules as plain language, synced from what you already have.** Kody Rules are written in natural language and inherit global → repository → directory. Kodus auto-detects existing rule files — `.cursorrules`, `.cursor/rules/*.mdc`, `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.windsurfrules`, and more — so the standards your coding agents follow while writing code are the same ones enforced at review. That closes a loop most teams don't realize is open; it's the [rule-centric review standard](/standards/02-rule-centric) in practice.
+- **Rules as plain language, checked against what you already have.** Kody Rules are written in natural language and inherit global → repository → directory. With the coding-agent instructions setting on, Kodus [reads existing rule files](https://docs.kodus.io/en/how_to_use/code_review/configs/rules_file_detection) (`.cursorrules`, `.cursor/rules/*.mdc`, `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.windsurfrules`, and more) and points out changes that break them, so the standards your coding agents follow while writing code get checked at review. That closes a loop most teams don't realize is open; it's the [rule-centric review standard](/standards/02-rule-centric) in practice.
 - **Context beyond the repo.** Linked repositories let the reviewer read sibling repos to catch cross-repo contract breaks — the kind of bug diff-scoped reviewers structurally cannot see.
 - **CLI + CI.** Reviews run locally, in pipelines, or on PRs.
 
@@ -76,7 +76,7 @@ The honest caveats: it's dual-licensed, so files marked `ee` are commercial, not
 
 PR-Agent has the best origin story in the category, and 2026 rewrote its ending. Built by CodiumAI (later Qodo), it was the original open-source PR reviewer — `/review`, `/describe`, `/improve` commands on PRs, configurable models, self-hostable as a GitHub Action, CLI, or app across GitHub, GitLab, Bitbucket, and Azure DevOps.
 
-In 2026, Qodo transferred the project to a community-owned organization, [The-PR-Agent](https://github.com/The-PR-Agent/pr-agent), where it's MIT-licensed (verified August 2026) and community-maintained — the README now states plainly that it "is not the Qodo free tier." Qodo remains a sponsor, and its commercial, closed Qodo Merge product continues separately. For open-source users this is a good outcome: a permissive license, a maintainer community with ~12.5K stars behind it, and no ambiguity about where the open project ends and the paid one begins.
+In 2026, Qodo transferred the project to a community-owned organization, [The-PR-Agent](https://github.com/The-PR-Agent/pr-agent), where it's MIT-licensed (verified August 2026) and community-maintained — the README now states plainly that it "is not the Qodo free tier." Qodo remains a sponsor, and its commercial, closed review product (Qodo Merge, now rebranded as Qodo) continues separately. For open-source users this is a good outcome: a permissive license, a maintainer community with ~12.5K stars behind it, and no ambiguity about where the open project ends and the paid one begins.
 
 Where it fits: PR-Agent is a tool, not a platform. You get solid per-PR review, description, and improvement commands with your own keys — but no rule management UI, no learning from review history, no cross-repo context, no dashboards. For a small team comfortable wiring a GitHub Action and tuning a TOML config, it's the fastest path to self-hosted AI review. For an org that needs enforced standards across 50 repos, it runs out of road.
 
@@ -108,8 +108,8 @@ Where closed SaaS honestly wins: polish and ops. CodeRabbit's onboarding is smoo
 
 Concrete numbers for a 30-developer team, using prices verified in August 2026:
 
-- **CodeRabbit Pro:** $24/user/month → $720/month ($1,440 on Pro Plus), model costs bundled and invisible.
-- **Greptile Pro:** $30/seat/month → $900/month, plus $1 per review beyond included credits.
+- **CodeRabbit:** $24/user/month on the entry paid tier → $720/month ($1,440 one tier up), model costs bundled and invisible.
+- **Greptile:** no seat fee; every review spends prepaid credits at $1 each, so the bill follows review volume and depth.
 - **Kodus self-hosted (Community):** $0 platform + your tokens. Kodus's own published estimates for a 30-dev team: roughly $570/month on Claude Sonnet 4.5 down to about $345/month on Gemini Flash — visible, tunable line items.
 - **Kodus cloud (Teams):** $10/dev → $300/month + the same token costs, still landing near or below the closed per-seat tools with model choice included.
 - **PR-Agent / ai-review self-hosted:** $0 platform + tokens; on a cheap model, plausibly the cheapest functional setup, minus the platform features.

@@ -5,7 +5,7 @@
   "category": "ai-pr-review",
   "openSource": false,
   "license": "Proprietary",
-  "pricing": "Free (public/open-source repos); Essentials $24/dev/mo (annual, $30 monthly); Team $48/dev/mo (annual, $60 monthly); Advanced $72/dev/mo; Enterprise custom. Rate limits 5/8/10/12 reviewed PRs/dev/hour by tier, plus $0.25/file overage with an admin-set cap",
+  "pricing": "Free (unlimited public and private repos, PR summaries only; reviews in IDE/CLI); Essentials $24/dev/mo (annual, $30 monthly); Team $48/dev/mo (annual, $60 monthly); Advanced $72/dev/mo; Enterprise custom. Rate limits 5/8/10/12 reviewed PRs/dev/hour by tier, plus $0.25/file overage with an admin-set cap",
   "pricingUrl": "https://www.coderabbit.ai/pricing",
   "selfHosted": "enterprise-only",
   "selfHostedNote": "Self-hosted deployment on custom-priced Enterprise; docs cite availability for orgs with 500+ seats, connecting to your own LLM provider.",
@@ -20,7 +20,7 @@
   "standards": {
     "01-multi-dimensional-context": {
       "status": "partial",
-      "note": "Diff plus related files, learnings, linters/SAST; linked-repo analysis capped (1 on Pro, 10 on Pro Plus)."
+      "note": "Diff plus related files, learnings, linters/SAST; linked-repo analysis capped by plan tier."
     },
     "02-rule-centric": {
       "status": "partial",
@@ -40,7 +40,7 @@
     },
     "06-sandbox-validation": {
       "status": "partial",
-      "note": "Pro Plus adds pre-merge checks and unit test generation; no documented sandbox execution of findings."
+      "note": "Higher paid tiers add pre-merge checks and unit test generation; no documented sandbox execution of findings."
     },
     "07-economic-transparency": {
       "status": "no",

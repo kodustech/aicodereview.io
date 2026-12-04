@@ -7,7 +7,7 @@ category: "best-of"
 tags: ["ai-code-review", "code-review-tools", "best-of", "comparison", "developer-tools"]
 faq:
   - q: "What is the best AI code review tool in 2026?"
-    a: "There is no single best tool — it depends on your constraints. Kodus is the strongest option if you want open source, self-hosting, and control over model costs. CodeRabbit is the most polished hosted SaaS, Greptile leads on whole-codebase context, and Cursor BugBot is the best pure bug-finder if you only use GitHub and don't mind usage-based billing."
+    a: "There is no single best tool — it depends on your constraints. Kodus is the strongest option if you want open source, self-hosting, and control over model costs. CodeRabbit is the most polished hosted SaaS, Greptile leads on whole-codebase context, and Cursor BugBot is the best pure bug-finder if you don't mind usage-based billing."
   - q: "Are there free AI code review tools?"
     a: "Yes. Kodus has a free Community cloud tier (bring your own API key) and a free self-hosted AGPL version. Greptile gives individuals 50 free review credits per month, Sourcery and DeepSource are free for open-source repos, and GitHub Copilot code review is included from the $10/month Pro plan. Most other tools offer 14-day trials rather than permanent free tiers."
   - q: "Which AI code review tools can be self-hosted?"
@@ -19,10 +19,10 @@ faq:
   - q: "How much do AI code review tools cost in 2026?"
     a: "Per-seat pricing runs roughly $10–72 per developer per month: Kodus at $10 plus your own token costs, Sourcery from $12 (annual), Codacy at $18, CodeRabbit at $24–72 across four tiers, Qodo around $30/month base plus credits. Greptile dropped its $30/seat base fee in late 2026 for pure usage billing at $1/credit. The notable 2026 shift is toward usage-based billing generally — Cursor BugBot charges roughly $1.00–1.50 per review run and is now bundled only from Cursor's $30/month Premium plan, and GitHub Copilot moved to metered AI credits."
   - q: "Can AI code review tools enforce my team's coding standards?"
-    a: "The good ones can. Kodus lets you write plain-language Kody Rules and auto-imports existing rule files like .cursorrules, CLAUDE.md, and copilot-instructions.md. CodeRabbit, Greptile, Qodo, BugBot, and Sourcery all support custom rules in some form, while Copilot reads a repository instructions file. Rule quality and enforcement depth vary a lot, so test with your real standards before committing."
+    a: "The good ones can. Kodus lets you write plain-language Kody Rules and, with its coding-agent instructions setting on, reads rule files like .cursorrules, CLAUDE.md, and copilot-instructions.md and flags changes that break them. CodeRabbit, Greptile, Qodo, BugBot, and Sourcery all support custom rules in some form, while Copilot reads a repository instructions file. Rule quality and enforcement depth vary a lot, so test with your real standards before committing."
 ---
 
-The best AI code review tools in 2026 are Kodus (open source, self-hosted, bring-your-own-key), CodeRabbit (most polished hosted SaaS), Greptile (deepest codebase-wide context), and Cursor BugBot (best pure bug-finder on GitHub). Which one is right for you comes down to three questions: how much of your codebase the tool actually reads, whether your code can leave your infrastructure, and whether the pricing model survives contact with a team that ships 40 PRs a day.
+The best AI code review tools in 2026 are Kodus (open source, self-hosted, bring-your-own-key), CodeRabbit (most polished hosted SaaS), Greptile (deepest codebase-wide context), and Cursor BugBot (best pure bug-finder). Which one is right for you comes down to three questions: how much of your codebase the tool actually reads, whether your code can leave your infrastructure, and whether the pricing model survives contact with a team that ships 40 PRs a day.
 
 We compared 12 tools on exactly those axes. Every price and claim below was checked against vendor pricing pages and docs in October 2026 — and where a vendor doesn't publish a number, we say so instead of making one up.
 
@@ -71,11 +71,11 @@ Usage-based pricing is honest in one way — you pay for what you run — and da
 
 **The open-source option with full model control.** Everything below is verifiable in the public repo and docs.
 
-Kodus is an AI code reviewer ([kodus-ai on GitHub](https://github.com/kodustech/kodus-ai), AGPL-3.0 for the core, with enterprise-marked files under a commercial license) that works on GitHub, GitLab, Bitbucket, and Azure Repos. Three things genuinely differentiate it:
+Kodus is an AI code reviewer ([kodus-ai on GitHub](https://github.com/kodustech/kodus-ai), AGPL-3.0 for the core, with enterprise-marked files under a commercial license) that works on [GitHub, GitLab, Bitbucket, Azure Repos, and Forgejo](https://docs.kodus.io/en/how_to_use/overview). Three things genuinely differentiate it:
 
 **Bring your own key, zero markup.** Kodus is model-agnostic — Claude, GPT, Gemini, Llama, GLM, Kimi, or any OpenAI-compatible endpoint including self-hosted models. You pay your LLM provider directly at list price. Kodus publishes real token-cost estimates: for a 30-developer team, roughly $570/month on Claude Sonnet 4.5 down to about $345/month on Gemini Flash, as of August 2026. No other tool on this list is that transparent about what the AI actually costs.
 
-**Plain-language rules that sync from your existing config.** [Kody Rules](https://docs.kodus.io/how_to_use/en/code_review/configs/kody_rules.md) are written in natural language and inherit from global to repository to directory scope. More usefully, Kodus [auto-detects and imports rule files you already have](https://docs.kodus.io/how_to_use/en/code_review/configs/rules_file_detection.md): `.cursorrules`, `.cursor/rules/*.mdc`, `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.windsurfrules`, and more — so the standards your AI coding agents follow in the IDE are the same ones enforced at review time. Kody can also generate rules automatically by analyzing your team's review history.
+**Plain-language rules, checked against your existing config.** [Kody Rules](https://docs.kodus.io/how_to_use/en/code_review/configs/kody_rules.md) are written in natural language and inherit from global to repository to directory scope. More usefully, with the coding-agent instructions setting on, Kodus [reads rule files you already have](https://docs.kodus.io/en/how_to_use/code_review/configs/rules_file_detection) (`.cursorrules`, `.cursor/rules/*.mdc`, `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.windsurfrules`, and more) and points out changes that break them, so the standards your AI coding agents follow in the IDE get checked at review time. Kody can also generate rules automatically by analyzing your team's review history.
 
 **Real deep context.** Beyond repo-level analysis, [linked repositories](https://docs.kodus.io/how_to_use/en/code_review/configs/linked_repositories.md) let the reviewer read sibling repos to catch cross-repo contract mismatches — the frontend PR that breaks against the backend API it doesn't live next to. This is the [multi-dimensional context standard](/standards/01-multi-dimensional-context) implemented, not just marketed.
 
@@ -100,7 +100,7 @@ Pricing (re-verified October 2026): free Community cloud tier with unlimited PRs
 
 **The most polished hosted SaaS.** CodeRabbit is probably the most widely adopted dedicated AI code reviewer, and the product shows it: PR summaries, line-level comments, agentic chat, docstring generation, integrated linters and SAST tools, and Jira/Linear connections.
 
-Pricing (re-verified on [their pricing page](https://www.coderabbit.ai/pricing), October 2026): free tier scoped to public/open-source repos; Essentials (formerly Pro) at $24/dev/month billed annually ($30 monthly); Team (formerly Pro Plus) at $48/dev/month ($60 monthly) adding pre-merge checks, unit test generation, and merge-conflict resolution; a new Advanced tier at $72/dev/month. Worth knowing: rate limits now run 5/8/10/12 reviewed PRs per developer per hour across Essentials/Team/Advanced/Enterprise, plus a $0.25-per-reviewed-file overage charge above that with an admin-set cap. Self-hosting exists but only on custom-priced Enterprise.
+Pricing (re-verified on [their pricing page](https://www.coderabbit.ai/pricing), October 2026): [free tier](https://docs.coderabbit.ai/management/plans) for unlimited public and private repos, with PR summaries only; Essentials (formerly Pro) at $24/dev/month billed annually ($30 monthly); Team (formerly Pro Plus) at $48/dev/month ($60 monthly) adding pre-merge checks, unit test generation, and merge-conflict resolution; a new Advanced tier at $72/dev/month. Worth knowing: rate limits now run 5/8/10/12 reviewed PRs per developer per hour across Essentials/Team/Advanced/Enterprise, plus a $0.25-per-reviewed-file overage charge above that with an admin-set cap. Self-hosting exists but only on custom-priced Enterprise.
 
 **Pros**
 
@@ -121,7 +121,7 @@ If CodeRabbit's pricing or closed-source model doesn't fit, we wrote a full brea
 
 **The context specialist.** Greptile's pitch is simple: it indexes your entire codebase, so reviews are informed by how your code actually fits together, not just the diff. On large, tangled codebases that depth genuinely shows up in review quality — catching a change that violates a pattern established three directories away.
 
-Pricing (re-verified October 2026): Greptile dropped its $30/seat/month base fee — it's now pure pay-per-credit at $1/credit with unlimited developers/agents included, plus a free Starter tier (50 credits/month, one developer). [Credit cost scales with review depth](https://aicodereview.io/blog/best-greptile-alternatives-for-ai-code-review-2026/): a Base review costs 1 credit, up to 10 credits for its deepest (Apex) review mode — TREX, the sandbox test-writing agent, is still marketed by name but Greptile's pricing page no longer breaks out its exact credit cost. Enterprise adds self-hosting (GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea, or Perforce) plus SSO/SAML. Open-source projects under any OSI-approved license can apply for free access, and qualifying pre-Series A startups (under $2M revenue) get 500 free credits/month for six months.
+Pricing (re-verified October 2026): Greptile dropped its $30/seat/month base fee — it's now pure pay-per-credit at $1/credit with unlimited developers/agents included, plus a free Starter tier (50 credits/month, one developer). [Credit cost scales with review depth](https://aicodereview.io/blog/best-greptile-alternatives-for-ai-code-review-2026/): a Base review costs 1 credit, up to 10 credits for its deepest (Apex) review mode — TREX, the sandbox test-writing agent, [adds 3 credits per run](https://www.greptile.com/pricing) on top of the review. Enterprise adds self-hosting (GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea, or Perforce) plus SSO/SAML. Non-commercial open-source projects under an OSI-approved license can apply for free access, and qualifying pre-Series A startups (under $2M revenue) get 500 free credits/month for six months.
 
 **Pros**
 
@@ -139,7 +139,7 @@ Deciding between the two biggest names? See our head-to-head: [CodeRabbit vs Gre
 
 ## 4. Cursor BugBot
 
-**The bug-finder.** [BugBot doesn't try to be a full review platform](https://aicodereview.io/blog/cursor-bugbot-vs-coderabbit/). It hunts logic bugs in GitHub PRs with a deliberately low-noise posture, and it's good at it — Cursor reports that over 70% of flagged issues get resolved before merge, and that more than half of the bugs it finds are ultimately fixed by engineers. Teams can add project-specific "Bugbot Rules," and fixes hand off cleanly into the Cursor editor or a background agent.
+**The bug-finder.** [BugBot doesn't try to be a full review platform](https://aicodereview.io/blog/cursor-bugbot-vs-coderabbit/). It hunts logic bugs in PRs on [GitHub, GitLab, Bitbucket and Azure DevOps Services](https://docs.grok.com/build/agents-window/bugbot.md) with a deliberately low-noise posture, and it's good at it — Cursor reports that over 70% of flagged issues get resolved before merge, and that more than half of the bugs it finds are ultimately fixed by engineers. Teams can add project-specific "Bugbot Rules," and fixes hand off cleanly into the Cursor editor or a background agent.
 
 Pricing changed materially in 2026: the old $40/seat/month subscription was [replaced with usage-based billing effective at renewals after June 8, 2026](https://cursor.com/blog/may-2026-bugbot-changes). An average run costs $1.00–1.50 depending on PR size, and a new high-effort mode finds 35% more bugs at the same resolution rate.
 
@@ -151,14 +151,14 @@ Pricing changed materially in 2026: the old $40/seat/month subscription was [rep
 
 **Cons**
 
-- GitHub only; no GitLab/Bitbucket/Azure support
+- GitLab self-hosted needs a teams or enterprise plan
 - Not a full review platform: no deep standards enforcement, summaries-lite
 - Usage billing scales with PR volume — high-velocity teams should model the monthly cost
 - Cloud-only, closed source
 
 ## 5. Qodo (formerly Codium)
 
-**Review plus test generation.** Qodo spans three products — IDE assistant (Gen), CLI, and Qodo Merge for PR review — under one subscription. Qodo Merge does agentic PR review with a rules system, dashboards, and git plus IDE integrations. Historical footnote that matters for open-source folks: Qodo built PR-Agent, the original open-source PR reviewer, and transferred it to a community-owned org in 2026 — details in our [open source AI code review guide](/blog/open-source-ai-code-review-tools).
+**Review plus test generation.** Qodo spans three products — IDE assistant (Gen), CLI, and PR review (formerly Qodo Merge) — under one subscription. The PR reviewer does agentic PR review with a rules system, dashboards, and git plus IDE integrations. Historical footnote that matters for open-source folks: Qodo built PR-Agent, the original open-source PR reviewer, and transferred it to a community-owned org in 2026 — details in our [open source AI code review guide](/blog/open-source-ai-code-review-tools).
 
 Pricing (re-verified October 2026): Pro Team at $30/month covering teams up to 30 users, with pooled credit packs starting at 2,500 credits (~18 reviews/month) up to 20,000 credits at $0.012 each; overage billed at the same rate up to a customer-set cap. Unused credits expire monthly. A free 14-day trial requires no credit card. Enterprise adds SSO/SAML, audit logs, and on-prem or air-gapped deployment.
 
@@ -191,7 +191,7 @@ Pricing (re-verified on [GitHub's plans page](https://github.com/features/copilo
 - Shallowest context on this list: it reviews the diff plus an instructions file, not your codebase
 - Comment-only — it won't reply to follow-up discussion, and re-reviews can repeat dismissed comments
 - Credit metering makes cost at scale less predictable than a flat seat
-- GitHub only, obviously
+- GitHub and Azure Repos only
 
 For where diff-level review falls short, see [AI code review vs static analysis](/blog/ai-code-review-vs-static-analysis) — Copilot sits closer to the middle of that spectrum than vendors admit.
 
@@ -310,7 +310,7 @@ Pricing (re-verified against [Bito's billing docs](https://docs.bito.ai/help/bil
 Concrete recommendations, no hedging:
 
 - **You need self-hosting or data control without an enterprise contract:** Kodus. It's the only tool here you can run on your own infra for free, with your own models. See the [self-hosted guide](/blog/self-hosted-ai-code-review).
-- **You want the smoothest hosted experience and budget isn't tight:** CodeRabbit Pro Plus — accepting the rate limits and price.
+- **You want the smoothest hosted experience and budget isn't tight:** CodeRabbit on a higher paid tier — accepting the rate limits and price.
 - **Your problem is a huge codebase where reviewers miss cross-file breakage:** Greptile, or Kodus with linked repositories if you also want it self-hosted.
 - **You just want bugs caught with minimal noise and you live in GitHub + Cursor:** BugBot. Model the usage cost against your PR volume first.
 - **You're already paying for Copilot and want free-ish coverage today:** turn on Copilot code review, and re-evaluate in six months when you notice what it misses.

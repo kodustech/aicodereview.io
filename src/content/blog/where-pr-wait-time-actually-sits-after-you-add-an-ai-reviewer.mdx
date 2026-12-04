@@ -27,7 +27,7 @@ The same report notes that AI-assisted PRs wait 4.6x longer before review but ar
 
 ## Where the bot review actually lands
 
-On [microsoft/vscode](https://github.com/microsoft/vscode), the 16 most recently updated closed PRs all carried a review object from the Copilot reviewer. Reading the timestamps per PR, the bot review object landed between about 1.5 hours and 15 hours after the PR opened, and the merge followed the last human review by 8 to 29 minutes.
+On [microsoft/vscode](https://github.com/microsoft/vscode), the 16 most recently updated closed PRs all carried a review object from the Copilot reviewer. Reading the timestamps per PR, the merge followed the last human review by 8 to 29 minutes.
 
 The merge fires right after a person signs off. The bot's comment sits hours upstream of that decision. Whatever a faster reviewer buys you, it does not buy you those hours back, because they are spent waiting for a reviewer slot.
 
@@ -70,7 +70,7 @@ On capability, the tools differ in ways that matter for this problem:
 
 - **Kodus** is AGPL-3.0 and self-hostable on the free Community plan with no seat minimum, and it runs on your own model key on every plan. Teams are $10 per active developer per month plus provider tokens at no markup. If your reason for self-hosting is data residency, that path does not require an enterprise contract. We compared the two doors labeled "self-hosted" in [Kodus vs CodeRabbit](https://aicodereview.io/blog/kodus-vs-coderabbit-four-claims-worth-re-checking/).
 - **CodeRabbit** starts at $24 per user per month for Essentials, bundles model cost into the seat, and offers self-hosting only on Enterprise with 500 or more user seats.
-- **GitHub Copilot code review** is GitHub-only and scores 2/9 in our directory, with no documented learning loop and no model choice. It is cheap to try if you already pay for Copilot.
+- **GitHub Copilot code review** runs on GitHub and Azure Repos only and scores 2/9 in our directory, with no documented learning loop and no model choice. It is cheap to try if you already pay for Copilot.
 - **PR-Agent**, the open-source reviewer Qodo donated to the community, self-hosts cleanly and reaches any model through LiteLLM.
 
 The verification steps for a self-hosted deployment, including the canary-word test that tells you whether your rules file even reaches the model, are in [what to verify before you deploy](https://aicodereview.io/blog/self-hosted-ai-code-review-tools-what-to-verify-before-you-deploy/). If your problem is queue depth across many repositories rather than review quality in one, [the multi-repo comparison](https://aicodereview.io/blog/ai-code-review-across-many-repos-what-to-actually-compare/) covers the axes that actually differ.

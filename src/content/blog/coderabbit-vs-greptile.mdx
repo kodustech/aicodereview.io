@@ -13,7 +13,7 @@ faq:
   - q: "Which is cheaper for a small team?"
     a: "Depends on volume. As of October 2026, CodeRabbit's Essentials tier (formerly Pro) is $24/dev/month billed annually, flat. Greptile dropped its $30/seat/month base fee in late 2026 for pure pay-per-credit pricing: $1 per credit, no seats, with a free 50-credits/month tier for one developer and a review costing 1 to 10 credits depending on depth. Low PR volume favors Greptile's free tier or light credit usage; steady, high-volume teams favor CodeRabbit's flat seat."
   - q: "Can CodeRabbit or Greptile be self-hosted?"
-    a: "Both gate self-hosting behind custom-priced Enterprise tiers. Neither offers it at standard prices. If self-hosting is a hard requirement rather than a negotiation, look at open-source options like Kodus (AGPLv3) or Qodo's PR-Agent (MIT), which anyone can deploy."
+    a: "Both gate self-hosting behind custom-priced Enterprise tiers. Neither offers it at standard prices. If self-hosting is a hard requirement rather than a negotiation, look at open-source options like Kodus (AGPLv3) or PR-Agent (MIT, community-maintained), which anyone can deploy."
   - q: "Do they support Bitbucket or Azure DevOps?"
     a: "CodeRabbit does — it covers GitHub, GitLab, Azure DevOps, and Bitbucket. Greptile's standard plans still cover only GitHub and GitLab as of October 2026, though its Enterprise tier now adds Bitbucket Data Center, GitHub Enterprise Server, GitLab Self-Managed, Gitea, and Perforce. If your code lives on Bitbucket or Azure DevOps on a non-Enterprise plan, Greptile is out of the running."
   - q: "Is Greptile noisier than CodeRabbit?"
@@ -75,9 +75,9 @@ Every tier now also carries a $0.25-per-reviewed-file overage charge above its h
 **[Greptile](https://www.greptile.com/pricing):**
 
 - **Starter** — free: 50 credits/month, one active developer.
-- **Pay-per-credit** — Greptile dropped its $30/seat/month base fee in late 2026. Every plan above Starter is now $1 per credit with unlimited developers/agents included; a review costs 1 credit at the Base tier, up to 10 credits at Apex, its deepest review mode. TREX, the sandbox test-writing agent, is still marketed by name, but the pricing page no longer states its exact credit cost.
+- **Pay-per-credit** — Greptile dropped its $30/seat/month base fee in late 2026. Every plan above Starter is now $1 per credit with unlimited developers/agents included; a review costs 1 credit at the Base tier, up to 10 credits at Apex, its deepest review mode. TREX, the sandbox test-writing agent, [costs 3 credits per run](https://www.greptile.com/pricing) on top of the review.
 - **Enterprise** — custom: self-hosting (GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea, or Perforce), SSO/SAML, GHES support.
-- Free for qualifying open-source projects under any OSI-approved license; pre-Series A startups under $2M revenue get 500 free credits/month for six months.
+- Free for qualifying non-commercial open-source projects under an OSI-approved license; pre-Series A startups under $2M revenue get 500 free credits/month for six months.
 
 **The math that matters:** a 10-developer team merging ~15 PRs per developer per month — 150 reviews — sits comfortably inside CodeRabbit Essentials at a flat $240/month. The same 150 reviews on Greptile cost $150/month if every one stays at the Base tier, but scale toward $1,500/month if the team routes everything through the 10-credit Apex tier instead. That's the real shift: Greptile no longer has a flat base fee at all, so its bill is now a direct, continuous function of volume and review depth rather than a seat count with an included allotment. Conversely, a 3-person team shipping 20 PRs a month might ride Greptile's free 50-credit tier or pay only a few dollars in overage — far cheaper than CodeRabbit's per-developer billing. Metered pricing scales linearly with usage; flat seats don't. Model your own PR volume and expected review depth before deciding — our guide to [evaluating AI code review tools](/blog/how-to-evaluate-ai-code-review-tools) has a worksheet for exactly this.
 
@@ -123,7 +123,7 @@ For regulated teams this usually plays out one of two ways: you negotiate an ent
 - **Your bugs are cross-file bugs.** If postmortems keep saying "the change looked fine locally but broke a distant caller," Greptile's graph index targets exactly that failure class.
 - **You want the tool to prove it.** TREX writing and executing tests in a sandbox is the strongest verification story in this matchup.
 - **You're a small or spiky-volume team on GitHub/GitLab.** The free tier and per-credit model can be dramatically cheaper than per-seat billing.
-- **You're an OSS project or early startup.** Free for qualifying MIT/Apache projects; half price for pre-Series A companies.
+- **You're an OSS project or early startup.** Free for qualifying non-commercial projects under an OSI-approved license; pre-Series A companies get free monthly credits for six months.
 
 ## When neither fits
 

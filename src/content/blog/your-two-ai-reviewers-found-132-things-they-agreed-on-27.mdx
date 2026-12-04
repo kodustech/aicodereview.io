@@ -1,12 +1,12 @@
 ---
 title: "CodeRabbit and Greptile on the same PRs: 27 of 132 matched"
-description: "CodeRabbit and Greptile reviewed the same 28 merged PRs. Only 27 of 132 flagged lines overlapped, so 79.5% of findings came from one tool alone."
+description: "CodeRabbit and Greptile reviewed the same 28 merged PRs. Only 27 of 132 flagged lines overlapped, so 79.5% of flagged lines came from one tool alone."
 pubDate: 2026-11-28
 category: "explainer"
 tags: ["codereview", "coderabbit", "greptile", "metrics"]
 ---
 
-Two AI reviewers on the same pull request. 132 inline findings between them. 27 landed on the same file and line.
+Two AI reviewers on the same pull request. 159 inline findings between them, on 132 distinct lines. 27 of those lines were flagged by both.
 
 Teams add a second reviewer as a cross-check. The reasoning is that when both bots flag something, that finding is probably real. That reasoning is testable, so I tested it: 28 merged PRs where both CodeRabbit and Greptile left inline comments, every finding matched by file and line.
 
@@ -26,7 +26,7 @@ The anchor key is `(path, line)`, falling back to `original_line` when `line` is
 
 Cohort: 28 dual-reviewer merged PRs, 26 in `manaflow-ai/cmux` and 2 in `magrathean-uk/auditex`, mostly from November 2026. I scanned 52 candidate PRs to keep those 28, so this is not a hand-picked sample.
 
-## 132 findings, 27 shared anchors
+## 132 flagged anchors, 27 shared
 
 | | CodeRabbit | Greptile |
 | --- | --- | --- |
@@ -43,11 +43,11 @@ Seven of the 28 PRs had zero shared anchors. Median CodeRabbit findings per PR w
 
 Look at those two corroboration rates again. 57.4% of Greptile's findings were also flagged by CodeRabbit. Only 24.1% of CodeRabbit's findings were flagged by Greptile.
 
-That is not symmetric agreement. It's a containment pattern. Greptile's output is largely a subset of CodeRabbit's, at roughly a fifth the volume. If you installed Greptile second and CodeRabbit first, "the second reviewer catches what the first missed" is close to backwards in this cohort. If you installed them in the other order, you'd conclude the second reviewer is noisy.
+That is not symmetric agreement. It's a containment pattern. Greptile's output is largely a subset of CodeRabbit's, at about 42% of the volume. If you installed Greptile second and CodeRabbit first, "the second reviewer catches what the first missed" is close to backwards in this cohort. If you installed them in the other order, you'd conclude the second reviewer is noisy.
 
 A single "overlap percentage" hides this. The corroboration rate is per tool and it is not the same number, which is why I report it twice.
 
-One place they did agree: severity. Of the 26 shared anchors, 24 graded to the same level (CodeRabbit Major against Greptile P1 twelve times, Minor against P2 twelve times). Two were off by a full grade, both CodeRabbit Minor against Greptile P1. Greptile publishes its scale in [the anatomy of a Greptile review](https://www.greptile.com/docs/code-review/first-pr-review.md): P0 for critical, P1 for high, P2 for medium, plus a 0 to 5 confidence score on the PR summary. CodeRabbit publishes its own bands in the [code review overview](https://docs.coderabbit.ai/guides/code-review-overview). Mapping across vendor scales is a whole separate problem, and [severity labels collapse toward the mild end often enough that they're a weak ranking signal](https://aicodereview.io/blog/ai-review-severity-labels-44-of-46-said-quick-win/).
+One place they did agree: severity. Among the shared anchors, 24 graded to the same level (CodeRabbit Major against Greptile P1 twelve times, Minor against P2 twelve times). Two were off by a full grade, both CodeRabbit Minor against Greptile P1. Greptile publishes its scale in [the anatomy of a Greptile review](https://www.greptile.com/docs/code-review/first-pr-review.md): P0 for critical, P1 for high, P2 for medium, plus a 0 to 5 confidence score on the PR summary. CodeRabbit publishes its own bands in the [code review overview](https://docs.coderabbit.ai/guides/code-review-overview). Mapping across vendor scales is a whole separate problem, and [severity labels collapse toward the mild end often enough that they're a weak ranking signal](https://aicodereview.io/blog/ai-review-severity-labels-44-of-46-said-quick-win/).
 
 ## The empty review body that breaks the naive count
 
