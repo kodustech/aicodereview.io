@@ -67,7 +67,7 @@ The operational consequence: static-analysis noise is a *configuration debt* you
 
 ## Security coverage: what SAST does that AI doesn't (yet)
 
-Security is where the determinism trade bites hardest, and where marketing outruns evidence most often.
+[Security is where the determinism trade bites hardest](https://aicodereview.io/blog/reproducing-zizmors-flag-on-the-snowflake-injection/), and where marketing outruns evidence most often.
 
 The strongest public evidence comes from the [OpenSSF CVE Benchmark](https://github.com/ossf-cve-benchmark/ossf-cve-benchmark) — 200+ real, historical CVEs from real codebases, built specifically to test whether tools catch vulnerabilities that actually shipped. On a [2026 evaluation run against 165 of those CVEs](https://deepsource.com/benchmarks), F1 scores across AI-era review tools ranged from 84.5% at the top to the mid-30s for some of the most popular tools — a spread wide enough that the category label tells you nothing. Note the evaluator (DeepSource) is itself a vendor that finished first on its own run; the dataset is real and public, but the caveat from the next section applies.
 

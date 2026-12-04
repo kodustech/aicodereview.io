@@ -56,7 +56,7 @@ Here's the protocol I'd run before signing anything. It's an afternoon of work a
 
 1. Measure your distribution. Same API calls as above, 30 to 50 merged PRs, bucketed by `changed_files` and churn.
 2. Cut three buckets: at or below your p75, between p75 and p90, and above p90.
-3. Weight each bucket by its share of merged PRs. If the 10+ file bucket is 40% of your load, a tool that's quiet on those is failing on 40% of your queue no matter what it scores on small diffs.
+3. Weight each bucket by its share of merged PRs. If the 10+ file bucket is 40% of your load, [a tool that's quiet on those](https://aicodereview.io/blog/a-10078-line-pr-got-zero-ai-review-findings-the-docs-say-you-pay-more-for-it/) is failing on 40% of your queue no matter what it scores on small diffs.
 4. Sample at least 10 merged PRs per bucket from your own repos, including one where the right review comment is a reuse decision rather than a bug report.
 5. Add a control file to each PR: a file the PR didn't touch that must not be commented on. Track comments per PR, not just catches.
 6. Report every score with its bucket attached. A single number with no bucket is not a result.

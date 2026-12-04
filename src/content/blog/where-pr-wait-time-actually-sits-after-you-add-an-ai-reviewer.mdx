@@ -47,7 +47,7 @@ One thing I expected to find and didn't: bot review time growing with the size o
 
 That is a good property, and it also puts a ceiling on the speedup pitch. The bot already answers in minutes. You cannot save hours on a step that takes minutes. The hours live in the human queue and the merge gate, and neither of those gets shorter because a comment appeared sooner.
 
-The flip side is worth saying too. A flat review latency across sizes means the bot is not really reading proportionally more code as the diff grows. On a large PR, an annotation posted in 19 minutes is a shallow pass, and treating it as a substitute for the human read is how review debt accumulates.
+The flip side is worth saying too. A flat review latency across sizes means [the bot is not really reading proportionally more code as the diff grows](https://aicodereview.io/blog/a-10078-line-pr-got-zero-ai-review-findings-the-docs-say-you-pay-more-for-it/). On a large PR, an annotation posted in 19 minutes is a shallow pass, and treating it as a substitute for the human read is how review debt accumulates.
 
 ## A protocol you can run in an afternoon
 

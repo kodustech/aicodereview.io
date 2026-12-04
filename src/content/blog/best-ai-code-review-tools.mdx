@@ -121,7 +121,7 @@ If CodeRabbit's pricing or closed-source model doesn't fit, we wrote a full brea
 
 **The context specialist.** Greptile's pitch is simple: it indexes your entire codebase, so reviews are informed by how your code actually fits together, not just the diff. On large, tangled codebases that depth genuinely shows up in review quality — catching a change that violates a pattern established three directories away.
 
-Pricing (re-verified October 2026): Greptile dropped its $30/seat/month base fee — it's now pure pay-per-credit at $1/credit with unlimited developers/agents included, plus a free Starter tier (50 credits/month, one developer). Credit cost scales with review depth: a Base review costs 1 credit, up to 10 credits for its deepest (Apex) review mode — TREX, the sandbox test-writing agent, is still marketed by name but Greptile's pricing page no longer breaks out its exact credit cost. Enterprise adds self-hosting (GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea, or Perforce) plus SSO/SAML. Open-source projects under any OSI-approved license can apply for free access, and qualifying pre-Series A startups (under $2M revenue) get 500 free credits/month for six months.
+Pricing (re-verified October 2026): Greptile dropped its $30/seat/month base fee — it's now pure pay-per-credit at $1/credit with unlimited developers/agents included, plus a free Starter tier (50 credits/month, one developer). [Credit cost scales with review depth](https://aicodereview.io/blog/best-greptile-alternatives-for-ai-code-review-2026/): a Base review costs 1 credit, up to 10 credits for its deepest (Apex) review mode — TREX, the sandbox test-writing agent, is still marketed by name but Greptile's pricing page no longer breaks out its exact credit cost. Enterprise adds self-hosting (GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea, or Perforce) plus SSO/SAML. Open-source projects under any OSI-approved license can apply for free access, and qualifying pre-Series A startups (under $2M revenue) get 500 free credits/month for six months.
 
 **Pros**
 
@@ -139,7 +139,7 @@ Deciding between the two biggest names? See our head-to-head: [CodeRabbit vs Gre
 
 ## 4. Cursor BugBot
 
-**The bug-finder.** BugBot doesn't try to be a full review platform. It hunts logic bugs in GitHub PRs with a deliberately low-noise posture, and it's good at it — Cursor reports that over 70% of flagged issues get resolved before merge, and that more than half of the bugs it finds are ultimately fixed by engineers. Teams can add project-specific "Bugbot Rules," and fixes hand off cleanly into the Cursor editor or a background agent.
+**The bug-finder.** [BugBot doesn't try to be a full review platform](https://aicodereview.io/blog/cursor-bugbot-vs-coderabbit/). It hunts logic bugs in GitHub PRs with a deliberately low-noise posture, and it's good at it — Cursor reports that over 70% of flagged issues get resolved before merge, and that more than half of the bugs it finds are ultimately fixed by engineers. Teams can add project-specific "Bugbot Rules," and fixes hand off cleanly into the Cursor editor or a background agent.
 
 Pricing changed materially in 2026: the old $40/seat/month subscription was [replaced with usage-based billing effective at renewals after June 8, 2026](https://cursor.com/blog/may-2026-bugbot-changes). An average run costs $1.00–1.50 depending on PR size, and a new high-effort mode finds 35% more bugs at the same resolution rate.
 
@@ -176,7 +176,7 @@ Pricing (re-verified October 2026): Pro Team at $30/month covering teams up to 3
 
 ## 6. GitHub Copilot code review
 
-**The default.** If your team is on GitHub and already pays for Copilot, code review is the checkbox you flip on. Copilot reviews PRs on request (or automatically), leaves comment-only reviews in under 30 seconds, and reads repo-level custom instructions from `.github/copilot-instructions.md` ([docs](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review)).
+**The default.** [If your team is on GitHub](https://aicodereview.io/blog/best-ai-code-review-tools-for-github-teams-2026/) and already pays for Copilot, code review is the checkbox you flip on. Copilot reviews PRs on request (or automatically), leaves comment-only reviews in under 30 seconds, and reads repo-level custom instructions from `.github/copilot-instructions.md` ([docs](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review)).
 
 Pricing (re-verified on [GitHub's plans page](https://github.com/features/copilot/plans), October 2026): code review is included from Pro at $10/month (with $15/month of AI credits), Pro+ at $39 ($70 credits), and Max at $100 ($200 credits); the free tier doesn't include it. Business and Enterprise org plans exist with sales-led pricing. Usage is metered through AI credits at model token rates, so heavy review usage draws down your monthly credit pool. Two changes since launch: Balanced is now the default review effort level (Lite is opt-in), and the feature reached public preview on Azure Repos in August 2026 — billed through Azure Cost Management, not GitHub AI credits, and without self-hosted-agent support.
 

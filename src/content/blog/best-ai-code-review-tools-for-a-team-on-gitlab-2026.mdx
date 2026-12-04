@@ -33,7 +33,7 @@ None of that is fatal, and none of it shows up in a GitHub demo, which is how mo
 
 ## GitLab's own reviewer, and where it stops
 
-If your team already runs GitLab Duo Enterprise, there is a reviewer in the box. [GitLab Duo Code Review](https://docs.gitlab.com/user/gitlab_duo/code_review/) is available on Premium and Ultimate with the Duo Enterprise add-on, and GitLab runs one of two features depending on your add-on and group settings: the agentic Code Review Flow, or the non-agentic Duo Code Review.
+If your team already runs GitLab Duo Enterprise, there is a reviewer in the box. [GitLab Duo Code Review](https://docs.gitlab.com/user/gitlab_duo/code_review/) is available on Premium and Ultimate with the Duo Enterprise add-on, and GitLab runs one of two features depending on your add-on and group settings: the agentic Code Review Flow, or the non-agentic Duo Code Review. In a count of 720 Duo notes on 125 merged merge requests, [only 86 were anchored to a line of code](https://aicodereview.io/blog/gitlab-duo-left-720-notes-on-125-mrs-86-hit-a-line-of-code/).
 
 Two documented behaviors matter if you plan to build a process on it. On a large merge request, the first request includes the diffs and the original file contents. If that fails, GitLab retries without the original file contents, which cuts the context the model reviews against and can make comments less specific. If the retry also fails you get a generic error, and the AI Gateway timeout is 120 seconds.
 
