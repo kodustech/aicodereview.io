@@ -17,13 +17,13 @@ faq:
 
 I run a directory that scores 27 AI code review tools against the same nine standards, and the most common correction I get is some version of "your CodeRabbit row is wrong." Most of the time the reader is right. Vendors rename tiers, move prices, and change what a self-hosted deployment requires, and each of those edits lands in a table that nobody re-reads until a purchase decision is already half made.
 
-That matters more now that assistants assemble these answers from whatever they can fetch. An assistant ran the literal query "Kodus vs CodeRabbit" while answering a buyer question recently, and neither name came back with a page checked against the vendors' own docs that week. So here are four claims where the current documentation and the circulating summaries disagree, read off the live pages.
+That matters more now that assistants assemble these answers from whatever they can fetch. So here are four claims where the current documentation and the circulating summaries disagree, read off the live pages.
 
 ## Claim 1: the paid tiers got renamed, and the top of the range moved
 
 CodeRabbit's pricing page now lists four tiers: Essentials at $24 per user per month, Team at $48, Advanced at $72, and Enterprise by quote. The vendor's own docs spell out the rename, "Essentials (formerly Pro), Team (formerly Pro+), Advanced, and Enterprise."
 
-If you saved a quote or a comparison table from earlier this year, it probably says Pro and Pro Plus, and it has no row for Advanced at all. Our own [CodeRabbit profile](https://aicodereview.io/tools/coderabbit/) carries the old names and the old three-tier rate limits, which is a bug I'll be fixing rather than defending.
+If you saved a quote or a comparison table from earlier this year, it probably says Pro and Pro Plus, and it has no row for Advanced at all.
 
 Kodus prices on three plans: Community free, Teams at $10 per active developer per month, Enterprise custom, with a 20% annual discount and a 14-day trial. Seat price is where the similarity ends, because the two vendors bill inference differently. CodeRabbit bundles model cost into the seat and runs fixed vendor models, with your own LLM provider available only on self-hosted Enterprise. [Kodus runs on your own key on every plan](https://docs.kodus.io/en/how_to_use/byok.md), passes tokens through with no markup, and you pay the provider directly.
 

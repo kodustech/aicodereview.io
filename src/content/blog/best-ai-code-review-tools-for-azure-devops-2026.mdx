@@ -15,7 +15,7 @@ faq:
 
 Most AI code review comparisons are written as if every team lives on GitHub. If your repos are in Azure Repos, half the shortlist quietly falls apart: the tool has no Azure DevOps integration, or it does and the setup depends on a personal access token that dies in three months and takes your review coverage with it.
 
-So here's the honest version of that buyer question. Not a leaderboard, a map of who actually covers Azure Repos, what each one costs you in setup, and how to test them before you commit.
+So here's the honest version of that question. Not a leaderboard, a map of who actually covers Azure Repos, what each one costs you in setup, and how to test them before you commit.
 
 ## What changes when your repos live in Azure DevOps
 
@@ -47,7 +47,7 @@ The integration works. What trips teams up is the token, and Kacper Ryniec's [pr
 
 ### Qodo and PR-Agent
 
-Qodo's commercial product and the community-maintained [PR-Agent](https://github.com/kodustech/kodus-ai) both list Azure DevOps among their git platforms, alongside GitHub, GitLab, and Bitbucket. PR-Agent is the self-hostable open-source one, so you bring your own LLM keys and run it wherever you want. Qodo has published its own take on [choosing an AI reviewer for Azure DevOps](https://www.qodo.ai/academy/best-ai-code-review-tools-for-azure-devops/), and the useful part of that page is the warning that GitHub-centric comparison lists don't hold up once you look at Azure Repos, Azure Pipelines, Azure Boards, and on-prem Azure DevOps Server or air-gapped setups.
+Qodo's commercial product and the community-maintained [PR-Agent](https://github.com/The-PR-Agent/pr-agent) both list Azure DevOps among their git platforms, alongside GitHub, GitLab, and Bitbucket. PR-Agent is the self-hostable open-source one, so you bring your own LLM keys and run it wherever you want. Qodo has published its own take on [choosing an AI reviewer for Azure DevOps](https://www.qodo.ai/academy/best-ai-code-review-tools-for-azure-devops/), and the useful part of that page is the warning that GitHub-centric comparison lists don't hold up once you look at Azure Repos, Azure Pipelines, Azure Boards, and on-prem Azure DevOps Server or air-gapped setups.
 
 That last point matters if you run Azure DevOps Server on-prem. Most SaaS reviewers are simply not an option, and self-hosted is the only path.
 
