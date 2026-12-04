@@ -1,37 +1,103 @@
 ---
-title: "Qodo Merge alternatives: pick the model, not the wrapper"
-description: "Qodo folded PR-Agent/Merge into one platform. For teams comparing alternatives, the real question is which model + harness you're actually betting on."
+title: "Qodo Merge alternatives: 5 PR review tools compared"
+description: "Qodo Merge alternatives for PR review: PR-Agent, CodeRabbit, Greptile, Copilot code review and Kodus, compared on platforms, self-hosting and pricing."
 pubDate: 2026-09-18
-updatedDate: 2026-10-22
+updatedDate: 2026-12-04
 category: "alternatives"
 tags: ["qodomerge", "pragent", "aicodereview", "codereviewtools"]
 faq:
-  - q: "Does Qodo Merge still exist as its own product?"
-    a: "Barely. PR-Agent became Qodo Merge, and Qodo Merge has since been folded into a single code quality infrastructure platform alongside rules, agentic workflows, and a risk software map. Consolidation is the direction of travel, so today's standalone alternative could be a platform feature next year."
-  - q: "What's the self-review blind spot in AI code review tools?"
-    a: "If the same model writes the code and reviews it, you get one model's opinion measured multiple times, a correlated-judge problem. It applies to Qodo and most alternatives equally, and bringing in a second, independent model or a non-model pass is called out as the single highest-leverage fix."
-  - q: "What axes should I actually compare when evaluating Qodo Merge alternatives?"
-    a: "Five: model attribution (what happens to quality when the underlying model updates), context handling across repos and how deep the permission boundary goes, whether rules are deterministic or fuzzy-matched across IDE/CLI/PR, verification and false-positive noise rather than comment volume, and the self-review blind spot."
-  - q: "How should I test a Qodo Merge alternative instead of trusting vendor claims?"
-    a: "Run the shortlist against a fixed slice of two weeks of your own real PRs, measure how many comments were actually acted on versus noise, and re-run the comparison when the underlying model bumps. Vendor review-time percentages are self-attested; a fixed-slice measurement on your own repo isn't."
+  - q: "Is PR-Agent the same thing as Qodo Merge?"
+    a: "No. Qodo Merge was the enterprise version of PR-Agent and has been rebranded into Qodo's own review platform. PR-Agent itself was donated by Qodo to the community and is now a separate, community-maintained MIT project."
+  - q: "Which Qodo Merge alternatives can be self-hosted without an enterprise contract?"
+    a: "PR-Agent (MIT) and Kodus (AGPLv3) can both run on your own infrastructure without a sales conversation. CodeRabbit, Greptile and Qodo offer self-hosting only on their enterprise tiers, and GitHub Copilot code review has no self-hosted option."
+  - q: "Which alternative works on Azure DevOps?"
+    a: "PR-Agent, CodeRabbit, GitHub Copilot code review and Kodus all list Azure DevOps support. Greptile connects to GitHub, GitLab, Bitbucket and Gitea."
+  - q: "How should I test a Qodo Merge alternative?"
+    a: "Run your shortlist against a fixed slice of about two weeks of your own merged PRs, count how many comments were acted on versus ignored, and re-run the comparison when a vendor changes the underlying model. Vendor review-time percentages are self-reported, so your own numbers are the ones to trust."
 ---
 
-If you're shopping Qodo Merge alternatives, the first thing to notice is that Qodo Merge barely exists as its own product anymore. The live Qodo site now talks about PR review as one sliver of a single "code quality infrastructure" platform, alongside rules, agentic workflows, and a risk software map. PR-Agent became Qodo Merge, and Qodo Merge got folded into the platform. Consolidation is the direction of travel in this space, and it matters for how you should evaluate the alternatives.
+The main Qodo Merge alternatives for pull request review are PR-Agent, CodeRabbit, Greptile, GitHub Copilot code review and Kodus. If you want to keep Qodo Merge's original open-source core, PR-Agent is the closest match; if you need self-hosting without an enterprise contract, PR-Agent and Kodus are the two that offer it; if you live entirely on GitHub, Copilot code review is already attached to the plan you may be paying for.
 
-Here's the part that most comparison posts skip: PR-Agent was always a wrapper around someone else's model. The review quality was the model's, not the harness's. So the honest frame for "alternatives to Qodo Merge" is that you are not really choosing a vendor; you are choosing a model plus a scaffold around it, and the scaffold's real job is context, permissions, and noise control.
+## Why teams look for a Qodo Merge alternative
 
-What I'd actually put side by side, broken by axis rather than by brand:
+Two reasons to look elsewhere are how Qodo bills and where it can run, and the open-source project underneath it now lives in a separate community organization.
 
-Model attribution. Qodo's flagship claims depend on the reasoning model doing the review. So does CodeRabbit's and Greptile's. The wrappers differ far less on model than on what they do with it. When you compare, ask what happens to review quality when the underlying model ships a new version. A wrapper that pins a snapshot and a wrapper that tracks the frontier are different products after six months.
+Qodo Merge, the former enterprise version of PR-Agent, [has been rebranded into Qodo (Qodo 2.0)](https://github.com/The-PR-Agent/pr-agent), a broader code review platform. Qodo's [pricing page](https://www.qodo.ai/pricing/) is credit-based: there is a 14-day free trial with no permanent free tier (qualified open-source projects can apply for free access), and paid usage buys a pool of credits shared across the team, with overage billed up to a spending cap. Reviews pause when the trial ends until you choose a plan.
 
-Context handling across repos. This is where wrapper quality shows up. Qodo's context engine pulls codebase, PR history, rules, and business requirements. The alternative worth checking is whether it can actually fetch cross-repo context and how deep the permission boundary goes. A reviewer that can see every repo your agent can is a reviewer that can leak context everywhere.
+The same page lists GitHub, GitLab, Bitbucket and Azure DevOps for PR review, with Gerrit available on its enterprise tier. On-prem, air-gapped and single-tenant deployments also require its enterprise tier. Teams that need diffs to stay inside their own network, or that want a free tier for a small private team, end up comparing other tools.
 
-Rules and standards as deterministic controls. Part of Qodo's pitch is machine-enforceable rules that every developer and agent follows. If that's what you actually need, evaluate the alternative's rule engine, not its marketing. Can a rule be written once and enforced across IDE, CLI, and PR? Is it deterministic or fuzzy-matched? This is the difference between governance and a suggestion box.
+## What to compare before you switch
 
-Verification and noise. The underrated axis. Review tools that flag more issues are not better; they're noisier. Something that only surfaces real bugs, rule violations, and requirement gaps with low hallucination rate is worth more than one that comments on style. If you can't measure the false-positive rate on your own codebase, you're buying on vibes.
+The underlying model does much of the reviewing in every tool on this list, so the differences that last are in what the product does around the model.
 
-Self-review blind spot. If the model writes the code and the same model reviews it, you get one model's opinion measured N times. That correlated-judge problem applies to Qodo and to most alternatives equally. If you can bring a second, independent model or a non-model pass into the loop, that's the single highest-leverage improvement to any choice in this list.
+- **Model control.** Can you choose the model, bring your own key, or pin a version? If the vendor swaps models, review quality changes under you, so ask what happens on a model update.
+- **Context and permissions.** Does the reviewer see beyond the diff (other files, other repositories, ticket intent), and what does it need access to in order to do that?
+- **Rules.** Can you write a team standard once and have it applied on every PR, and can you tell when a rule was applied versus ignored?
+- **Noise.** Measure the share of comments your team acts on, since comment volume says little about value.
+- **Independence from the author model.** If the same model family writes and reviews the code, it tends to approve its own patterns, which is [the self-review blind spot in AI code review](https://aicodereview.io/blog/your-ai-reviewer-is-judging-its-own-output-thats-a-blind-spot/).
 
-Concretely: before you compare pricing tiers, run the shortlist against a fixed slice of two weeks of your real PRs, measure how many comments were acted on and how many were noise, and re-run when the underlying model bumps. Vendor review-time percentages are self-attested; a fixed-slice measurement on your own repo is not.
+The cheapest way to compare is to run your shortlist on a fixed slice of about two weeks of your own merged PRs, count which comments were acted on, and re-run when a vendor changes its model.
 
-The consolidation trend means your "alternative" today is a brand that may merge into a platform next year. Pick the one whose model and harness you can see and measure, not the one with the loudest launch post.
+## 1. PR-Agent
+
+[PR-Agent](https://github.com/The-PR-Agent/pr-agent) is the open-source AI review agent Qodo Merge grew out of. It is now [a community-maintained legacy project of Qodo](https://github.com/The-PR-Agent/pr-agent), separate from Qodo's own review product: Qodo donated it to the community, it lives in its own GitHub organization under the MIT license, and it is moving to an open-source foundation.
+
+- **Platforms:** [GitHub, GitLab, Bitbucket, Azure DevOps and Gitea](https://github.com/The-PR-Agent/pr-agent).
+- **Self-hosting:** yes. It [runs as a CLI, GitHub Action, Docker container or webhook server](https://github.com/The-PR-Agent/pr-agent) on your infrastructure.
+- **Pricing model:** free and open source. You pay for your own infrastructure and LLM API usage.
+- **Strength:** model choice. It [supports OpenAI, Anthropic, Google, DeepSeek and Mistral models](https://github.com/The-PR-Agent/pr-agent) directly, plus anything reachable through LiteLLM, including Azure OpenAI, AWS Bedrock, Vertex AI, OpenRouter and local Ollama.
+- **Consideration:** it is a building block. You host, configure and upgrade it yourself, and maintenance now rests with community maintainers.
+
+Site profile: [PR-Agent](https://aicodereview.io/tools/pr-agent/).
+
+## 2. CodeRabbit
+
+[CodeRabbit](https://www.coderabbit.ai) is a hosted AI PR reviewer that also reviews code before it reaches a PR, from the IDE and the command line.
+
+- **Platforms:** [GitHub, GitLab, Azure DevOps and Bitbucket](https://docs.coderabbit.ai/).
+- **Self-hosting:** available with an enterprise contract, as one of its [custom deployment options](https://www.coderabbit.ai/pricing).
+- **Pricing model:** per developer, charged only for developers who open pull requests, with an hourly review allowance per developer and usage-based billing per reviewed file above it (admins can cap or turn it off). Free reviews cover public repositories.
+- **Strength:** coverage outside the PR. It runs [CLI reviews that work with coding agents](https://docs.coderabbit.ai/) such as Claude Code, Cursor and Codex, and IDE reviews in VS Code, Cursor, Windsurf and JetBrains IDEs.
+- **Consideration:** free reviews cover public repositories, and keeping code on your own infrastructure requires an enterprise contract.
+
+Site profile: [CodeRabbit](https://aicodereview.io/tools/coderabbit/).
+
+## 3. Greptile
+
+[Greptile](https://www.greptile.com) is an AI code reviewer that indexes your repositories before it reviews them.
+
+- **Platforms:** [GitHub, GitLab, Bitbucket and Gitea](https://www.greptile.com/docs/introduction). Self-managed servers such as GitHub Enterprise Server, GitLab Self-Managed and Bitbucket Data Center are [on its enterprise tier](https://www.greptile.com/pricing).
+- **Self-hosting:** on its [enterprise tier](https://www.greptile.com/pricing).
+- **Pricing model:** per credit, with no seat fees on the paid plan; credits are prepaid and shared across the organization. A free plan covers one developer with a monthly credit allowance.
+- **Strength:** codebase context. Greptile [builds a graph of the repository](https://www.greptile.com/docs/introduction), covering functions, classes and dependencies, so a change is reviewed against code outside the diff.
+- **Consideration:** it connects to GitHub, GitLab, Bitbucket and Gitea, so check your git host first, and credit billing makes monthly cost depend on your PR volume.
+
+Site profile: [Greptile](https://aicodereview.io/tools/greptile/).
+
+## 4. GitHub Copilot code review
+
+[GitHub Copilot code review](https://github.com/features/copilot) is the PR reviewer built into GitHub's paid Copilot plans.
+
+- **Platforms:** [GitHub.com and Azure DevOps](https://docs.github.com/en/copilot/concepts/agents/code-review), plus reviews of local changes in VS Code, Visual Studio, Xcode and JetBrains IDEs.
+- **Self-hosting:** no. The service is hosted by GitHub; organizations can only run its agentic checks on self-hosted Actions runners.
+- **Pricing model:** included in paid Copilot plans, with each review [consuming AI credits](https://docs.github.com/en/copilot/concepts/agents/code-review) and agentic features using GitHub Actions minutes. The free Copilot plan does not include it.
+- **Strength:** no new vendor for GitHub teams. [Repository instructions in `.github/copilot-instructions.md`, path-specific instruction files and `AGENTS.md`](https://docs.github.com/en/copilot/concepts/agents/code-review) all shape its reviews.
+- **Consideration:** you cannot switch models, and by default its reviews [do not count toward required approvals](https://docs.github.com/en/copilot/concepts/agents/code-review). Without the push-review setting it reviews a PR once, and re-reviews must be requested.
+
+Site profile: [GitHub Copilot code review](https://aicodereview.io/tools/github-copilot-code-review/).
+
+## 5. Kodus
+
+[Kodus](https://kodus.io) is an open-source AI code reviewer (AGPLv3) that checks pull requests against your team's written rules.
+
+- **Platforms:** [GitHub, GitLab, Bitbucket, Azure Repos and Forgejo](https://docs.kodus.io/en/how_to_use/overview).
+- **Self-hosting:** yes, with [Docker Compose on a VM](https://docs.kodus.io/en/how_to_deploy/deploy_kodus/generic_vm) or [Helm charts for Kubernetes and OpenShift](https://docs.kodus.io/en/how_to_deploy/deploy_kodus/kubernetes).
+- **Pricing model:** a free cloud plan, per-developer licenses on paid plans, and free self-hosting under the open-source license. By default, reviews run on [your own model provider key](https://docs.kodus.io/en/how_to_use/byok), billed by the provider directly, and enterprise agreements can also use Kodus-managed models.
+- **Strength:** model choice. Teams connect OpenAI, Anthropic, Google, OpenRouter, Amazon Bedrock, Azure OpenAI or any OpenAI-compatible endpoint and choose which model runs each review task.
+- **Consideration:** reviews improve once your team writes [Kody Rules](https://docs.kodus.io/en/how_to_use/code_review/configs/kody_rules) for its own standards, which takes setup time, and free or unlicensed self-hosted instances run up to 10 active rules per review.
+
+Site profile: [Kodus](https://aicodereview.io/tools/kodus/).
+
+## Which one fits which team
+
+If self-hosting without a contract is the requirement, the shortlist is PR-Agent and Kodus; the [open-source AI code review comparison](https://aicodereview.io/blog/open-source-ai-code-review-tools/) goes deeper on both. Teams that want a hosted service on any of the four major platforms can compare CodeRabbit and Qodo directly. If cross-file context is what you are missing, Greptile is built around it. Azure DevOps teams can shortlist PR-Agent, CodeRabbit, Copilot code review and Kodus, which all support it. GitHub-only teams already on Copilot can trial its reviewer before buying anything new.
