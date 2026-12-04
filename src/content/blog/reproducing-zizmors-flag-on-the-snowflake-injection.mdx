@@ -1,46 +1,76 @@
 ---
-title: "Reproducing zizmor's flag on the Snowflake injection"
-description: "I ran zizmor 1.29.0 against the exact Snowflake GitHub Actions workflow. A deterministic static rule flagged the injection at High confidence while AI review cleared it."
+title: "GitHub Actions template injection: zizmor on the Snowflake bug"
+description: "zizmor flags the GitHub Actions template injection behind the Snowflake Jira token leak. I ran zizmor 1.29.0 on the workflow pattern: High confidence."
 pubDate: 2026-08-18
+updatedDate: 2026-12-04
 category: "explainer"
 tags: ["githubactions", "sast", "zizmor", "aicodereview"]
 faq:
   - q: "What exact finding did zizmor produce on the Snowflake GitHub Actions workflow?"
-    a: "Running zizmor 1.29.0 against the vulnerable workflow produced rule template-injection, described as 'code injection via template expansion,' at High confidence and High severity, pointing at jira_issue.yml:24:29 and naming github.event.issue.title as attacker-controllable input."
-  - q: "What is the escape-ordering bug in the vulnerable workflow?"
-    a: "The workflow's sed escaping runs after GitHub's ${{ }} template expansion, not before. Because the sanitizer runs after the value has already been interpolated into an execution context, a single quote in the issue title can break out of echo '...' and reach the shell."
-  - q: "Did GitHub Advanced Security catch this same injection?"
-    a: "No. The same workflow was scanned by GH Advanced Security and not flagged, while an AI autofix was associated with the same pull request in a different, unrelated file — a clean A/B where the deterministic rule caught the dangerous line and the AI-assisted layer did not."
-  - q: "Were there other structural bugs in the workflow besides the injection itself?"
-    a: "Yes, two: the escape-ordering bug where sanitization runs too late to matter, and a protective if: guard that doesn't actually match the invocation path it's meant to protect. Both are fully statically checkable without needing a model to explain them."
+    a: "Running zizmor 1.29.0 against the exact vulnerable workflow pattern produced the template-injection audit, described as 'code injection via template expansion', at High confidence and High severity. It pointed at jira_issue.yml:24:29 and named github.event.issue.title as attacker-controllable input."
+  - q: "Why didn't the sed escaping in the workflow prevent the injection?"
+    a: "GitHub substitutes the issue title into the script before the shell runs, so the sed calls only see a command line that has already been built. A single quote in the title closes the echo string and the rest of the title reaches the shell as code."
+  - q: "Did GitHub Advanced Security catch this injection?"
+    a: "No. GitHub Advanced Security analyzed the final pull request revision, including jira_issue.yml, without flagging the injection. The same pull request carried a Copilot Autofix change in a related workflow file, jira_close.yml, which left the vulnerable line in place."
+  - q: "How do you fix template injection in a GitHub Actions run step?"
+    a: "Pass the untrusted value through an intermediate environment variable and read it with the shell's own syntax, such as \"$TITLE\". That is GitHub's documented mitigation, zizmor's remediation for template-injection, and the pattern Snowflake's patch restored."
   - q: "Does this result mean static analysis should replace AI code review?"
-    a: "No. The piece frames it as a layering and test-selection question: a deterministic analyzer flagging ${{ }} interpolation into run: at High confidence is reproducible evidence that a specific line needs a human or AI read, not proof that static tools alone are sufficient."
+    a: "No. An analyzer that flags template expansion into run: at High confidence tells you which line needs a human or AI read. It covers one class of bug well and says nothing about logic the rule was never written for."
 ---
 
-The public Snowflake incident is a useful test case for one question I keep coming back to: in a mixed workflow with both deterministic static analyzers and AI review, which one actually catches the injection?
+zizmor 1.29.0 flags the GitHub Actions template injection behind the Snowflake Jira token leak, on the exact line, with High confidence. If you're deciding which layer should catch `${{ }}` expressions expanded into `run:` blocks, that result matters, because the GitHub Advanced Security scan on the real pull request let the same line through.
 
-I decided to find out empirically instead of arguing from vibes. I pulled the exact vulnerable workflow pattern and ran zizmor 1.29.0 against it in a sandbox.
+## What happened in the Snowflake workflow
 
-Result: it flags the injection line. Rule `template-injection`, description "code injection via template expansion", High confidence / High severity, pointing at `jira_issue.yml:24:29` and naming `github.event.issue.title` as attacker-controllable input that can expand into a command. It reproduces with a plain `zizmor --quiet` run; the JSON output carries the same finding.
+In August 2026, Wiz published how its [Red Agent reached Snowflake's internal Jira through a GitHub Actions workflow](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug) in the public `snowflakedb/snowflake-connector-net` repository. The file was `.github/workflows/jira_issue.yml`, triggered on `issues: opened`, so any GitHub user could run it by opening an issue. That same step had the Jira URL, user email and API token in its environment.
 
-Here is the boring mechanics of the bug, because that is the part worth understanding and it is checkable by eye:
+Wiz used the injection to extract a Jira API token during authorized testing and [reported it through HackerOne on June 23, 2026](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug). Snowflake patched the workflow that day by restoring the earlier pattern, which passed the issue title through an `env:` variable and parsed it with `jq --arg`, and rotated the Jira token on June 24.
 
-The workflow interpolates the issue title directly into a shell script:
+## zizmor's template-injection audit flags the exact line
+
+I pulled the exact vulnerable workflow pattern and ran [zizmor 1.29.0](https://github.com/zizmorcore/zizmor/releases/tag/v1.29.0) against it in a sandbox. It flagged the injection line with the `template-injection` audit, description "code injection via template expansion", at High confidence and High severity. The finding points at `jira_issue.yml:24:29` and names `github.event.issue.title` as attacker-controllable input that can expand into a command.
+
+The finding reproduces with a plain quiet run, and the JSON output carries the same finding:
+
+```
+zizmor --quiet
+```
+
+The [`template-injection` audit](https://docs.zizmor.sh/audits/#template-injection) exists because template expansions aren't syntax-aware, and it names `github.event.issue.title` as an example of an attacker-controllable context. It also ships auto-fixes for this audit, classed as unsafe, which only run with `--fix=all` or `--fix=unsafe-only` and need a manual review before you commit them.
+
+## Why the sed escaping could not stop it
+
+The workflow interpolated the issue title directly into a shell script:
 
 ```
 run: |
   TITLE=$(echo '${{ github.event.issue.title }}' | sed 's/"/\\"/g' | sed "s/'/\\'/g")
 ```
 
-The sed escaping runs after GitHub's `${{ }}` template expansion, not before. A single quote in the issue title breaks out of `echo '...'` and reaches the shell. That is the escape-ordering bug: you cannot escape a value that has already been interpolated into an execution context.
+GitHub [evaluates `${{ }}` expressions and substitutes the result before the `run` script executes](https://docs.github.com/en/actions/concepts/security/script-injections). By the time `sed` runs, the title is already part of the command line, so a single quote in the title closes `echo '...'` and everything after it reaches the shell, because escaping can't reach a value that has already been interpolated into an execution context.
 
-Two structural bugs are worth separating because they fail at different layers:
+The fix GitHub documents is to [use an intermediate environment variable](https://docs.github.com/en/actions/reference/security/secure-use#use-an-intermediate-environment-variable), so the value lives in memory and never takes part in building the script. The same pattern is the [remediation for zizmor's `template-injection` audit](https://docs.zizmor.sh/audits/#template-injection), and it is what [Snowflake's patch put back](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug).
 
-1. Escape-ordering. The sanitizer runs after the expansion that made the value dangerous, so it is pure theater. This is structural, not a model failure, and you do not need AI to explain it. A linter rule can and does catch it.
-2. The protective `if:` guard does not match the actual invocation path. A guard that only makes sense for a handler it never fires for is dead weight. Again fully statically checkable.
+## The if: guard never applied to issue events
 
-The part I found notable: this is the same workflow that GH Advanced Security scanned and did not flag, and an AI autofix was associated with the same PR in a related file. So you get a clean A/B in the wild: a deterministic rule with an autofix caught the exact dangerous line, while the AI-assisted layer shipped a fix elsewhere in the same change.
+The second structural bug sits in the job condition, which the [vulnerable workflow wrote as](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug):
 
-That is not a claim that static analysis replaces code review. It is a claim about layering and about test selection. If you have a static analyzer that flags `${{ }}` interpolation into `run:` with High confidence, that is reproducible evidence a given PR needs a human or an AI read on that specific line. The value of the deterministic layer is that it nominates the exact places where judgement is required.
+```
+if: (github.event_name == 'issues' && github.event.pull_request.user.login != 'whitesource-for-github-com[bot]')
+```
 
-The reproducibility point is the one I want to keep: every claim here was derived by running a pinned tool version against a known input, not by reading a vendor's marketing page. That is the standard I would like the rest of the field held to. If a review tool claims it catches script injection, ask for the flag it produces on this workflow. It either names the line or it does not.
+On an `issues` event, `github.event.pull_request` is null, so the comparison against the bot's login is always true and every issue author passes a guard that only made sense for pull request events. Both this and the escape-ordering bug are fully checkable from the YAML alone, and neither needs a model to explain it.
+
+## Two static analyzers disagreed on the same line
+
+[GitHub Advanced Security analyzed the final pull request revision](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug), including `jira_issue.yml`, and did not flag the injection. GitHub's code scanning runs CodeQL, which has a [code injection query for GitHub Actions](https://codeql.github.com/codeql-query-help/actions/actions-code-injection-critical/) (`actions/code-injection/critical`) aimed at this exact class. So two static analyzers diverged: zizmor flagged the line on the workflow pattern, and the GitHub Advanced Security run on the real pull request did not.
+
+The AI involvement is a separate point. The same pull request carried a [Copilot Autofix change in a related file, `jira_close.yml`](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug), which handles the same Jira integration and left the vulnerable line in `jira_issue.yml` untouched. Copilot is listed as a co-author that checked the merged change and reported it as all-clear, though whether the vulnerable code change itself was AI-assisted is unclear. [Copilot Autofix generates fixes for CodeQL code scanning alerts](https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/responsible-use-autofix-code-scanning), so it works on what code scanning has already flagged, and the co-author check is close to the case where [a reviewer ends up judging output it helped produce](https://aicodereview.io/blog/your-ai-reviewer-is-judging-its-own-output-thats-a-blind-spot/).
+
+## A deterministic flag tells you where judgment is needed
+
+A static analyzer that flags `${{ }}` interpolation into `run:` with High confidence gives you reproducible evidence that a pull request needs a human or an AI read on that specific line. The deterministic layer earns its place by nominating those lines for judgment, which is the split laid out in [how AI code review and static analysis differ](https://aicodereview.io/blog/ai-code-review-vs-static-analysis/).
+
+## Ask any review tool for its flag on this workflow
+
+Every claim in the reproduction above came from running a pinned tool version against a known input. That is the standard I'd like the rest of the field held to, because a tool's silence on a line is easy to read as a pass, the problem covered in [measuring what an AI reviewer misses](https://aicodereview.io/blog/ai-code-reviews-absence-blindness-measure-what-it-misses/). If a review tool claims it catches script injection, ask for the finding it produces on this workflow, with the file, the line and the input it names.

@@ -1,34 +1,54 @@
 ---
-title: "Your AI reviewer is judging its own output. That's a blind spot"
-description: "Teams drowning in AI-generated code often let an LLM review the LLM's own patches. Amazon's judge-correlation work shows why that misses real defects."
+title: "AI reviewing its own code: the self-preference blind spot"
+description: "An AI that reviews code it generated tends to favor its own output. What LLM self-preference research shows, and how to check your setup."
 pubDate: 2026-09-16
+updatedDate: 2026-12-04
 category: "guide"
 tags: ["aicodereview", "llmjudge", "evaldesign", "aigeneratedcode"]
 faq:
   - q: "Why is it a problem to use the same LLM to generate and review code?"
-    a: "The reviewer shares the author's priors, blind spots, and sometimes its exact weights, so it reliably agrees with its own reasoning. It will not catch the confident-but-wrong pattern it just emitted because it does not know the pattern is wrong — the pipeline reports 'LLM review passed' when really the generator voted on itself."
-  - q: "What did the Amazon researchers find about panels of LLM judges?"
-    a: "Krishna Balasubramanian and Sasha Podkopaev's paper, 'Dependence-aware label aggregation for LLM-as-a-judge via Ising models' (ICML 2026), found that a plain vote count across LLM judges is misleading because the judges are correlated — models like Qwen, DeepSeek, and GPT inherit the same training distributions and evaluation habits. Once you discount for that correlation, the panel's confidence drops and some decisions flip."
-  - q: "How should teams pick a model to review AI-generated code?"
-    a: "Use a different model family for review than for generation, ideally a different paradigm — for example, if a GPT-family code agent writes the patch, have a non-reasoning or deliberately strict small model, or better, a deterministic analyzer, flag it. The goal is to avoid correlation between generator and judge."
-  - q: "What counts as a truly independent signal on an AI-reviewed pull request?"
-    a: "Only sources that do not share the author's weights: a test that actually runs the code, a dependency scanner, or a human reading the diff under time pressure. An AI reviewer's 'pass' should be treated as a prior, never a verdict, and a '2 LLMs agreed' claim is really one correlated signal plus noise."
-  - q: "Does this mean AI code review isn't worth using?"
-    a: "No — the article argues the cost economics are real and a cheap reviewer that catches early mistakes still saves more than it costs. The fix isn't abandoning AI review but an evaluation-design change: check whether the generator and reviewer are the same model family before trusting the green checkmark, and measure how often your reviewer's flags just overlap with its own generator's mistakes."
+    a: "LLM judges rate their own outputs higher than equally good outputs from other sources, and a model's mistakes tend to repeat when it checks its own work. A same-model review pass is therefore a weak signal on exactly the errors the generator is prone to make."
+  - q: "What did the Amazon ICML 2026 paper on LLM judges find?"
+    a: "Balasubramanian, Podkopaev and Kasiviswanathan showed that majority voting across LLM judges assumes the judges err independently, which shared training data, architectures and prompts break. Aggregation methods that model the dependence between judges beat majority voting on relevance, toxicity and summarization tasks."
+  - q: "Is a reviewer from a different model family enough?"
+    a: "It helps, and some overlap remains. Research on model similarity found that mistakes are becoming more alike as models get more capable, so a deterministic check such as a test, a linter or a scanner is still the most independent signal on a pull request."
+  - q: "How do I find out which model my AI reviewer uses?"
+    a: "Look at the reviewer's model or provider settings and at the coding agent's model configuration, then compare the vendor and model family on both sides. If the reviewer does not let you see or choose its model, treat that as an unknown and weight its approvals accordingly."
 ---
 
-Teams are drowning in AI-generated code, and the buzziest answer is to hand the review to another LLM. That feels clean, but it has a structural blind spot most how-to checklists never mention: the reviewer and the author often share the same priors, the same blind spots, and sometimes literally the same weights. You are not getting an independent signal, you are getting one model's opinion measured N times.
+When the model that generated a pull request is also the model that reviews it, the review adds less independent signal than it appears to. LLM judges favor their own outputs, and a model checking its own work tends to repeat the mistake it made. This holds most strongly when the generator and reviewer are the same model, and it weakens, without disappearing, when they come from different families.
 
-This is not abstract. Amazon researchers Krishna Balasubramanian and Sasha Podkopaev wrote about exactly this problem, and the paper behind it, "Dependence-aware label aggregation for LLM-as-a-judge via Ising models," is in ICML 2026. Their core finding: when you run a panel of LLM judges, a plain vote count over them is misleading because the judges are correlated. Qwen and DeepSeek and GPT do not reason independently; they inherit the same training distributions and evaluation habits. The researchers show that once you discount for correlated outputs, the panel's confidence drops, and decisions you would have trusted flip. An "agreement" across five models is often, statistically, closer to a single opinion repeated.
+The case for [cross-model review of AI-generated code](https://aicodereview.io/blog/who-reviews-the-ai-generated-code-before-the-human-does/) is a workflow rule: don't let the model that wrote the code be its only reviewer.
 
-The translation to code review is immediate. When your PR is generated by Claude and "reviewed" by Claude, or by an agent whose reviewer is the same family of model, the reviewer will reliably agree with its own reasoning. It will not catch the confident-but-wrong pattern it just emitted, because it does not know it is wrong. Your pipeline reports "LLM review passed," but that sentence should read "the generator voted on itself."
+## LLM judges prefer their own outputs
 
-So here is the practical protocol for reviewing AI-generated code at volume, and it is an evaluation-design fix, not a checklist of more eyeballs.
+The clearest evidence comes from LLM-as-a-judge research, where one model scores another's answers. [Panickssery, Bowman and Feng (NeurIPS 2024)](https://papers.nips.cc/paper_files/paper/2024/hash/7f1f0218e45f5414c79c0679633e47bc-Abstract-Conference.html) found that GPT-4 and Llama 2 can tell their own outputs apart from other models' and from human text with non-trivial accuracy. When they fine-tuned models to get better at that self-recognition, the strength of the models' self-preference rose with it, in a linear relationship.
 
-First, engineer the judge to be deliberately un-aligned with the author. Use a different model family for review than for generation, ideally a different paradigm. If a code agent (GPT-family) writes it, have a non-reasoning or deliberately strict small model or, better, a deterministic analyzer flag it. Correlation is the enemy.
+That bias extends beyond a model's exact outputs. [Goel et al. (ICML 2025)](https://proceedings.mlr.press/v267/goel25b.html) measured model similarity by how often two models make the same mistakes, and found that LLM judges score models similar to themselves more favorably. They also found that model mistakes are becoming more alike as capability increases, which matters for anyone hoping a stronger reviewer will catch a weaker generator's errors.
 
-Second, treat an AI reviewer's "pass" as a prior, never a verdict. The only independent sources are ones that do not share the author's weights: a single test that runs the code, a dependency scanner, a human who reads the diff under time pressure. Every aggregate "2 LLMs agreed on the patch" claim should be read as one correlated signal plus noise.
+Self-correction research points the same way. [Huang et al. (ICLR 2024)](https://arxiv.org/abs/2310.01798) showed that LLMs struggle to correct their own reasoning without external feedback, and that accuracy sometimes drops after the model revises its own answer. A code reviewer running on the generator's model is close to that setup. The difference is that Huang et al. asked the model to revise its own answer inside the same conversation, while a review bot reads the finished diff in a separate pass with its own prompt.
 
-Third, and this is the part vendors leave out: measure your review tool's own agreements. If your reviewer flags the defects its own generator makes, count how often those flags overlap with the things the second-pass reviewer catches independently. When overlap is high, you are paying for a mirror.
+## Agreement between correlated judges counts for less
 
-None of this is a reason to stop using AI code review. The cost economics are real, and a cheap reviewer that catches early mistakes saves more than it costs. But the reason to run a reviewer is independence, and independence is exactly what you do not get when the judge and the author are the same model. Check the family of the model on both sides of your pipeline before you trust the green checkmark.
+The Amazon paper at ICML 2026 on this problem is [Dependence-Aware Label Aggregation for LLM-as-a-Judge via Ising Models](https://proceedings.mlr.press/v306/balasubramanian26a.html) by Krishnakumar Balasubramanian, Aleksandr Podkopaev and Shiva Kasiviswanathan, of Amazon Web Services and UC Davis ([arXiv preprint](https://arxiv.org/abs/2601.22336), [full paper](https://arxiv.org/html/2601.22336)). It addresses panels of judges, which is the setup behind "two AI reviewers approved this PR."
+
+Classical vote aggregation, including majority voting, assumes each judge errs independently given the true label. The authors argue that LLM judges violate this because they share pretraining data, architectures and prompts, and that ignoring the dependence can produce miscalibrated and even confidently wrong verdicts. They model the dependence between judges and prove that independence-based methods stay suboptimal even as more judges are added. [On relevance, toxicity and summarization tasks with six judges](https://arxiv.org/html/2601.22336) (Claude Sonnet 4.5, Claude Haiku 4.5, gpt-oss-120b, two Llama 4 models and DeepSeek-R1), the dependence-aware aggregators beat majority voting on all three.
+
+The paper doesn't test code review, so the transfer is an inference. The likely mechanism is the same: when the judges, or the author and the judge, learned from the same data, part of their agreement may be the same opinion counted twice. A field measurement of two commercial reviewers on the same PRs found [only 27 of 132 flagged lines overlapped](https://aicodereview.io/blog/your-two-ai-reviewers-found-132-things-they-agreed-on-27/), which shows that agreement and disagreement between reviewers both need reading before they are trusted.
+
+## How to check whether your reviewer and generator share a model
+
+The check takes an afternoon and needs no tooling beyond access to the settings of each tool.
+
+1. Write down every coding agent and assistant that opens or contributes to PRs, and the model each one runs. Many agents pin the model in configuration that lives in the repo. Claude Code, for example, reads a `model` key from a [committed `.claude/settings.json`](https://code.claude.com/docs/en/settings), and individual developers can override it locally, so ask as well as read.
+2. For each AI reviewer on the repo, find the model it uses for review. Some tools document it, some let you choose it, and some don't expose it.
+3. Compare the two lists by vendor and model family. The same model on both sides is the worst case. A smaller or larger model from the same vendor is probably close behind, assuming a vendor's models share much of their training data. A different family is better, and the Goel et al. results suggest it still overlaps more than it looks.
+4. Mark the reviewers whose model you can't see. A reviewer whose model you can't see is one you can't place on this scale, so its approval deserves less weight on AI-generated PRs.
+
+## What to do when the families match
+
+If the same family sits on both sides, change one side. Switching the review model is usually the cheaper move, since one reviewer covers every generator. Tools that let you pick the review model make this a configuration change: the open-source [PR-Agent](https://github.com/qodo-ai/pr-agent) [accepts any model reachable through LiteLLM](https://docs.pr-agent.ai/usage-guide/changing_a_model/), and Kodus lets you [choose which model runs each review task with your own provider keys](https://docs.kodus.io/en/how_to_use/byok).
+
+Then add a signal that shares no weights with either side. A test that executes the change, a type checker, a linter or a dependency scanner doesn't care which model wrote the diff, which is why [AI review and static analysis do different jobs](https://aicodereview.io/blog/ai-code-review-vs-static-analysis/). Treat an LLM reviewer's approval as one input to the human reviewer, and treat two LLM approvals from related models as closer to one.
+
+Finally, measure it on your own PRs. Take a sample of AI-generated PRs that later needed a fix, and check whether the AI reviewer flagged the defect. If it missed most of them and runs on the generator's family, same-family review is missing defects in your own codebase.
