@@ -6,7 +6,7 @@ category: "comparison"
 tags: ["aicodereview", "azuredevops", "codereviewtools", "devops"]
 faq:
   - q: "Does GitHub Copilot code review work on Azure DevOps?"
-    a: "Yes, but it is in limited preview as of 2026. A Project Collection Administrator enables it at the org level, a Project Admin can enable it per project, and repository admins turn it on per repo. Usage is billed through Azure Cost Management, and it needs an Azure subscription linked to the org. TFVC repos are not supported."
+    a: "Yes. It has been generally available since November 17, 2026. A Project Collection Administrator enables it at the org level, a Project Admin can enable it per project, and repository admins turn it on per repo. Usage is billed through Azure Cost Management, and it needs an Azure subscription linked to the org. TFVC repos are not supported."
   - q: "Why does my AI reviewer stop commenting on Azure DevOps pull requests?"
     a: "The most common cause is an expired personal access token. Several tools authenticate to Azure DevOps with a PAT, and when it rotates or the owning engineer leaves, reviews stop with no alert. Use a service account with a managed long-lived token, and alert on review silence."
   - q: "Can AI code review tools read my team's own standards on Azure DevOps?"
@@ -33,11 +33,11 @@ Permissions and secrets. Azure DevOps auth runs on personal access tokens, servi
 
 The one most lists miss. Microsoft shipped [Copilot code review for pull requests in Azure Repos](https://learn.microsoft.com/en-us/azure/devops/repos/git/copilot-code-reviews?view=azure-devops), and it does the thing people asked for years: an automated reviewer that posts comments on changed code before a human signs off.
 
-Two things to know before you plan around it. It's in limited preview, with no SLA, so treat it as a pilot and not a load-bearing part of your merge gate. And enablement is a three-level cascade: a Project Collection Admin turns it on at the org level, a Project Admin can narrow it per project, and a repo owner flips it per repository. If a repo shows no Copilot reviewer in the Reviewers list, someone missed a level.
+Two things to know before you plan around it. It has been [generally available since November 17, 2026](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/), and its reviews are comment-only (it never approves or blocks), so treat it as a reviewer and not a load-bearing part of your merge gate. And enablement is a three-level cascade: a Project Collection Admin turns it on at the org level, a Project Admin can narrow it per project, and a repo owner flips it per repository. If a repo shows no Copilot reviewer in the Reviewers list, someone missed a level.
 
 Billing runs through Azure Cost Management against a linked Azure subscription, and effort level drives token cost. Higher effort, more tokens, more spend. TFVC repos are not supported.
 
-Where it's strong: it's native, so there's no token to manage and no external service in the loop. Where it's thin: it's preview, and the review quality is whatever the current model gives you with a diff. Microsoft does let you attach [custom review instructions at organization and project scope](https://learn.microsoft.com/en-us/azure/devops/repos/git/configure-copilot-code-review-instructions?view=azure-devops), which is the lever for making it follow your conventions.
+Where it's strong: it's native, so there's no token to manage and no external service in the loop. Where it's thin: it skips PRs with more than 100 changed files, and the review quality is whatever the current model gives you with a diff. Microsoft does let you attach [custom review instructions at organization and project scope](https://learn.microsoft.com/en-us/azure/devops/repos/git/configure-copilot-code-review-instructions?view=azure-devops), which is the lever for making it follow your conventions.
 
 ### CodeRabbit
 
@@ -53,7 +53,7 @@ That last point matters if you run Azure DevOps Server on-prem. Most SaaS review
 
 ### Kodus
 
-Kodus is the open-source option that covers Azure DevOps alongside GitHub, GitLab, and Bitbucket, and it's self-hostable under AGPLv3 with bring-your-own-key model credentials. There's a step-by-step [Azure DevOps setup guide in the docs](https://docs.kodus.io/en/knowledge_base/how-to-set-up-ai-code-review-on-azure-devops), and the repo is at [kodustech/kodus-ai](https://github.com/kodustech/kodus-ai). Teams pick it when the requirement is no per-seat vendor pricing and no third party holding their code, and custom review rules written in natural language.
+Kodus is the open-source option that covers Azure DevOps alongside GitHub, GitLab, Bitbucket, and Forgejo, and it's self-hostable under AGPLv3 with bring-your-own-key model credentials. There's a step-by-step [Azure DevOps Services setup guide in the docs](https://docs.kodus.io/en/knowledge_base/how-to-set-up-ai-code-review-on-azure-devops), and the repo is at [kodustech/kodus-ai](https://github.com/kodustech/kodus-ai). Teams pick it when the requirement is no per-seat vendor pricing and no third party holding their code, and custom review rules written in natural language.
 
 It's a fair fit for the same buyer who'd otherwise self-host PR-Agent: same on-prem constraint, same preference for owning the model bill. The difference is what you want to configure and how much you want to run yourself.
 
@@ -81,6 +81,6 @@ Pick ten merged PRs where a human reviewer caught something real, plus ten that 
 
 Then test the failure path. Expire the token, revoke the permission, or rename a scoped resource, and watch what happens. If reviews stop with no alert, you've found your operational ceiling.
 
-If you want a starting point, Copilot code review is the lowest-setup option if you're already paying for Copilot and can live with preview. CodeRabbit and Qodo are the mature third-party choices with real Azure DevOps support. Kodus and PR-Agent are the self-hosted path for on-prem or air-gapped Azure DevOps Server shops.
+If you want a starting point, Copilot code review is the lowest-setup option if you're already paying for Copilot and can live with comment-only reviews. CodeRabbit and Qodo are the mature third-party choices with real Azure DevOps support. PR-Agent is the self-hosted path for on-prem or air-gapped Azure DevOps Server shops, and Kodus documents Azure DevOps Services.
 
 The tool matters less than the harness you test it with. Build the harness once, and every future swap is a rerun instead of a leap of faith.

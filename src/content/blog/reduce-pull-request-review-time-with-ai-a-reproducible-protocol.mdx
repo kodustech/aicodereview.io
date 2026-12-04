@@ -8,7 +8,7 @@ faq:
   - q: "What's the difference between PR 'wait time' and 'read time'?"
     a: "Time-to-first-review is the interval between when a PR opens and when a human first looks at it — that's wait. Review turnaround is the interval between when a reviewer starts and when they respond — that's read. Almost all of an AI reviewer's speedup comes from the wait half."
   - q: "How long do AI-assisted PRs actually wait for review compared to human-authored ones?"
-    a: "LinearB's analysis of 8.1 million pull requests found AI-assisted PRs waiting 16 hours for first review versus 200 minutes for human-authored ones, and merging at 32.7% versus 84.5%."
+    a: "LinearB's analysis of 8.1 million pull requests found AI-assisted PRs waiting 16 hours for first review versus 200 minutes for human-authored ones, and merging within 30 days at 32.7% versus 84.4%."
   - q: "What protocol can I use to reproduce a vendor's PR cycle-time claim myself?"
     a: "Pick a fixed two-week PR window, split merged PRs into AI-reviewer-enabled and reviewer-disabled buckets with the same reviewer pool, split both by size and risk, and measure time-to-first-review, review turnaround, and merge rate/revision count per bucket rather than one mean."
   - q: "Does an AI reviewer help as much on large PRs as on small ones?"
@@ -27,7 +27,7 @@ If you are going to spend money on a review tool, the question worth asking is n
 
 The useful way to slice PR cycle time is into two halves. Time-to-first-review is the interval between when a PR opens and when a human first looks at it. Review turnaround is the interval between when a reviewer starts and when they respond. The first half is wait. The second half is read.
 
-The numbers that exist here come from telemetry, and they point the same direction. LinearB's analysis of 8.1 million pull requests described AI-assisted PRs waiting 16 hours for first review against 200 minutes for human-authored ones, and merging at 32.7% versus 84.5%. Graphite reports its [stacked review workflows move first-review time](https://graphite.com/guides/ai-pull-request-review) from roughly 10 hours down to 3.5 hours. Those are different methodologies on different codebases, but the pattern holds: the long pole is almost always the wait for a reviewer slot, not the effort of reading the diff.
+The numbers that exist here come from telemetry, and they point the same direction. LinearB's analysis of 8.1 million pull requests described AI-assisted PRs waiting 16 hours for first review against 200 minutes for human-authored ones, and [merging within 30 days at 32.7% versus 84.4%](https://linearb.io/resources/engineering-benchmarks-report). Graphite reports its [stacked review workflows move first-review time](https://graphite.com/guides/ai-pull-request-review) from roughly 10 hours down to 3.5 hours. Those are different methodologies on different codebases, but the pattern holds: the long pole is almost always the wait for a reviewer slot, not the effort of reading the diff.
 
 That matters because an AI reviewer attacks the wait problem directly. A bot can comment on a PR in seconds. It clears the "nobody has touched this" bottleneck and does it at 3am without a rotation. So a team drowning in queue depth sees a big cycle-time drop, and the tool gets the credit.
 

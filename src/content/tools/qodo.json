@@ -1,7 +1,7 @@
 {
   "name": "Qodo",
   "website": "https://www.qodo.ai",
-  "tagline": "AI platform spanning IDE assistant, CLI, and Qodo Merge PR review with test generation; enterprise on-prem and air-gapped options.",
+  "tagline": "AI platform spanning IDE assistant, CLI, and PR review (formerly Qodo Merge) with test generation; enterprise on-prem and air-gapped options.",
   "category": "ai-pr-review",
   "openSource": false,
   "license": "Proprietary (the open-source PR-Agent is now community-owned and separate)",
@@ -29,7 +29,7 @@
     },
     "03-dual-workflow": {
       "status": "yes",
-      "note": "One subscription spans IDE assistant (Gen), CLI, and Qodo Merge PR review."
+      "note": "One subscription spans IDE assistant (Gen), CLI, and PR review (formerly Qodo Merge)."
     },
     "04-business-logic": {
       "status": "unknown",
@@ -53,7 +53,7 @@
     },
     "09-measurable-roi": {
       "status": "partial",
-      "note": "Qodo Merge includes dashboards; DORA/ROI reporting depth not verified."
+      "note": "Qodo's PR review includes dashboards; DORA/ROI reporting depth not verified."
     }
   },
   "relatedPosts": [

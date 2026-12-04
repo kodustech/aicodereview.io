@@ -10,7 +10,7 @@ faq:
   - q: "Is GitLab Duo Code Review included with GitLab, or does it cost extra?"
     a: "It requires GitLab Premium or Ultimate with the GitLab Duo Enterprise add-on — it is not included on the base tiers. On a large merge request, the first request includes diffs and original file contents; if that fails, GitLab retries without the original file contents, which can make comments less specific, and a second failure returns a generic error. The AI Gateway timeout is 120 seconds, and GitLab's own docs state that feedback on one merge request does not influence later reviews of other merge requests."
   - q: "Which AI code review tools score highest for documented GitLab support?"
-    a: "On the aicodereview.io directory's nine-standard scoring, Baz, Kodus, CodeAnt AI, and Entelligence AI each score 6.5/9 with GitLab in their documented platform list, followed by CodeRabbit at 6/9. Cubic, which has the highest overall coverage score in the directory, and GitHub Copilot code review are both GitHub-only and do not appear on a GitLab shortlist at all."
+    a: "On the aicodereview.io directory's nine-standard scoring, Baz, Kodus, CodeAnt AI, and Entelligence AI each score 6.5/9 with GitLab in their documented platform list, followed by CodeRabbit at 6/9. Cubic, which has the highest overall coverage score in the directory, and GitHub Copilot code review, which covers GitHub and Azure Repos, have no GitLab support and do not appear on a GitLab shortlist at all."
   - q: "What does it take to set up an AI code reviewer on self-managed GitLab?"
     a: "Using CodeRabbit as the documented example, self-managed GitLab needs version 16.x or above (15.x is flagged for issues like review comments not posting), an admin access token, an OAuth2 application with the api, read_user, email, and openid scopes, an IP allowlist for the vendor's addresses, and webhooks installed by hand or via a script requiring Bash 4 or later. On GitLab.com, group access tokens are restricted to Premium and Ultimate, and installing on a group needs group Owner permissions."
   - q: "How should you actually test an AI reviewer on your own GitLab merge requests?"
@@ -50,7 +50,7 @@ This is where a scored directory beats a listicle. Every profile on [aicoderevie
 | [CodeAnt AI](https://aicodereview.io/tools/codeant/) | 6.5/9 | GitHub, GitLab, Bitbucket, Azure DevOps; connects to self-managed SCMs including GitLab self-managed; on-prem is Enterprise |
 | [Entelligence AI](https://aicodereview.io/tools/entelligence/) | 6.5/9 | GitHub, GitLab, Bitbucket; documented self-host into your own AWS account via CloudFormation |
 | [CodeRabbit](https://aicodereview.io/tools/coderabbit/) | 6/9 | The provider matrix above is theirs; GitLab integration runs through a service account token or a group token |
-| [Greptile](https://aicodereview.io/tools/greptile/) | 4.5/9 | GitHub and GitLab only; self-host is Enterprise |
+| [Greptile](https://aicodereview.io/tools/greptile/) | 4.5/9 | GitHub, GitLab, Bitbucket and Gitea; self-host is Enterprise |
 | [Tabnine](https://aicodereview.io/tools/tabnine/) | 4.5/9 | GitHub, GitLab, Bitbucket; SaaS, VPC, on-premises and air-gapped deployment options |
 | [Qodo](https://aicodereview.io/tools/qodo/) | 3.5/9 | GitHub, GitLab, Bitbucket, Azure DevOps; on-prem and air-gapped are Enterprise |
 | [PR-Agent](https://aicodereview.io/tools/pr-agent/) | 2.5/9 | MIT, self-hosted, full BYOK via LiteLLM, GitLab included |
@@ -58,7 +58,7 @@ This is where a scored directory beats a listicle. Every profile on [aicoderevie
 | [Cursor BugBot](https://aicodereview.io/tools/cursor-bugbot/) | 2.5/9 | GitHub, GitLab, Bitbucket, Azure DevOps; SaaS-only, no self-host |
 | [Sourcery](https://aicodereview.io/tools/sourcery/) | 1.5/9 | GitHub and GitLab; BYO-LLM and self-host on the higher tiers |
 
-Two tools that top general rankings do not appear here at all. Cubic holds the highest coverage score in the directory and lists GitHub only. GitHub Copilot code review is GitHub-only by name and by design. If your team is on GitLab, those rankings belong to someone else.
+Two tools that top general rankings do not appear here at all. Cubic holds the highest coverage score in the directory and lists GitHub only. GitHub Copilot code review covers GitHub and Azure Repos, with no GitLab. If your team is on GitLab, those rankings belong to someone else.
 
 Coverage score is a measure of documented capability, not measured review quality. The [scoring formula](https://aicodereview.io/methodology/) is public, and a 6.5 means the tool documents six and a half of the nine standards, nothing more. Use it to build the shortlist, then measure on your own merge requests.
 

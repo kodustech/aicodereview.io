@@ -6,9 +6,9 @@ category: "comparison"
 tags: ["aicodereview", "freetools", "codereview", "opensource"]
 faq:
   - q: "Is CodeRabbit actually free?"
-    a: "No. CodeRabbit's pricing page lists no perpetually free tier — it offers roughly a 14-day trial, not a free plan. The cheapest tier, Essentials, costs $24 per developer per month billed annually ($30 monthly), with extra reviews above the included allowance at $0.25 per file and CodeRabbit Agent billed at $0.40 per agent minute. Once the trial ends you either subscribe or lose the bot from your repo."
+    a: "Partly. CodeRabbit's free plan covers unlimited public and private repos, but on that plan pull requests get summaries only, and code reviews run in the VS Code extension and CLI. The cheapest paid tier, Essentials, costs $24 per developer per month billed annually ($30 monthly), with extra reviews above the included allowance at $0.25 per file and CodeRabbit Agent billed at $0.40 per agent minute. Without a paid seat you keep the summaries and lose the PR review bot."
   - q: "How many free reviews do you actually get with Greptile?"
-    a: "Greptile's Starter tier is free for one active developer with unlimited repositories and 50 review credits per month. A standard review costs 1 credit and a TREX review, which writes and runs targeted tests in a sandbox, costs 3 credits — so that's roughly 50 standard reviews or about 16 TREX reviews a month. Pro is $30 per seat, and extra credits cost $1 each. Greptile is also free for non-commercial projects under MIT or Apache licenses, plus a 50 percent discount for pre-Series A startups."
+    a: "Greptile's Starter tier is free for one active developer with unlimited repositories and 50 review credits per month. A standard review costs 1 credit and a TREX run, which writes and runs targeted tests in a sandbox, adds 3 credits on top of the review, so that's roughly 50 standard reviews or about 12 reviews with TREX a month. Past that, Greptile charges per credit with no seat fee, and credits cost $1 each. Greptile is also free for non-commercial projects under an OSI-approved license, plus free monthly credits for six months for pre-Series A startups."
   - q: "What does it mean to run a bring-your-own-LLM open source code reviewer?"
     a: "Kodus is an AGPLv3 open source reviewer with a free, self-hostable Community plan that runs via Docker Compose against any OpenAI-compatible model. There's no credit cap and no per-developer seat fee — you pay only for your own LLM API usage, and you own the deployment, upgrades, and reliability yourself rather than depending on a vendor's trial period."
   - q: "What is Refact.ai's free code review widget, and what can't it do?"
@@ -25,21 +25,21 @@ That gap matters if you are the person who has to decide whether the tool actual
 
 This is a comparison of what free actually costs you in practice, built from the live pricing pages, not the marketing copy. The tools that rank for "free" fall into four real categories.
 
-## The trial masquerading as a free plan
+## The free plan that stops short of PR review
 
-CodeRabbit is the biggest name in the space and the clearest case of free meaning "try it for two weeks." The [CodeRabbit pricing page](https://www.coderabbit.ai/pricing) lists no perpetually free tier. The cheapest plan, Essentials (the renamed Pro) costs $24 per developer per month billed annually, $30 monthly. Above the included review allowance, extra reviews run $0.25 per file. CodeRabbit Agent, the on-demand coding tool, bills $0.40 per agent minute.
+CodeRabbit is the biggest name in the space and the clearest case of free meaning less than it sounds. The [CodeRabbit free plan](https://docs.coderabbit.ai/management/plans) covers unlimited public and private repos, but pull requests on it get summaries only, and code reviews run in the VS Code extension and CLI. The cheapest paid plan, Essentials (the renamed Pro) costs $24 per developer per month billed annually, $30 monthly. Above the included review allowance, extra reviews run $0.25 per file. CodeRabbit Agent, the on-demand coding tool, bills $0.40 per agent minute.
 
-For an individual or a small team that wanted a genuinely free reviewer, this is a dead end. You get the trial, you feel the value, and then you either subscribe or lose the bot in your repo. That is a sound business for them and a real cost for you: the tool you validated against your repo stops existing at the grace period.
+For an individual or a small team that wanted a genuinely free reviewer, this is a dead end. You get the summaries, you feel the value, and then you either subscribe or lose the PR reviews in your repo. That is a sound business for them and a real cost for you: the reviewer you validated against your repo stops reviewing PRs once you stop paying.
 
-Nobody should call a 14-day trial a free plan. It is a demo with billing attached.
+A free plan that summarizes PRs and never reviews them is a demo with billing attached.
 
 ## Metered credits that run out
 
-Greptile is the honest version of a free tier, with a ceiling you can see. The [Greptile pricing page](https://www.greptile.com/pricing) shows Starter is free for one active developer, unlimited repositories, and 50 review credits per month. A standard review costs 1 credit, and a TREX review (which writes and runs targeted tests in a sandbox) costs 3. So the free tier is roughly 16 TREX reviews or 50 standard ones a month, for a single person. Pro is $30 per seat, and extra credits are $1 each.
+Greptile is the honest version of a free tier, with a ceiling you can see. The [Greptile pricing page](https://www.greptile.com/pricing) shows Starter is free for one active developer, unlimited repositories, and 50 review credits per month. A standard review costs 1 credit, and a TREX run (which writes and runs targeted tests in a sandbox) adds 3 on top of the review. So the free tier is roughly 12 reviews with TREX or 50 standard ones a month, for a single person. Past that, Greptile charges per credit with no seat fee, and credits are $1 each.
 
-For a solo developer or a side project, 50 credits a month is genuinely usable. For a team of five, it is a metering scheme that funnels you toward the $30 price point before the month is half over. The free part is real and the ceiling is documented, which makes it one of the more transparent offers in this list.
+For a solo developer or a side project, 50 credits a month is genuinely usable. For a team of five, it is a metering scheme that funnels you toward paid credits before the month is half over. The free part is real and the ceiling is documented, which makes it one of the more transparent offers in this list.
 
-Greptile also makes an open source play: free for non-commercial projects under MIT or Apache licenses, plus a 50 percent discount for pre-Series A startups. That is a real free tier for qualifying users, worth checking against your license before you assume it does not apply.
+Greptile also makes an open source play: free for non-commercial projects under an OSI-approved license, plus free monthly credits for six months for pre-Series A startups. That is a real free tier for qualifying users, worth checking against your license before you assume it does not apply.
 
 ## Bring-your-own-LLM open source
 

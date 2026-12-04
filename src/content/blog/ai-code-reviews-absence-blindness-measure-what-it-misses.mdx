@@ -62,7 +62,7 @@ There's a related trap on the other side of this. A reviewer that only reads the
 
 This is a hypothesis to test with the twin-diff pairs, not a vendor claim.
 
-Chat-style reviewers like CodeRabbit, Greptile, and Cursor BugBot are optimized to produce findings on a PR. That's a good product instinct and a bad prior for absence, since the mode that keeps engagement high is the mode that fills a gap rather than reporting nothing. Bringing your own key, as a bot like Pullfrog lets you, changes which model answers without changing the incentive to comment. Qodo Merge wraps the same class of model in a review workflow.
+Chat-style reviewers like CodeRabbit, Greptile, and Cursor BugBot are optimized to produce findings on a PR. That's a good product instinct and a bad prior for absence, since the mode that keeps engagement high is the mode that fills a gap rather than reporting nothing. Bringing your own key, as a bot like Pullfrog lets you, changes which model answers without changing the incentive to comment. Qodo wraps the same class of model in a review workflow.
 
 A rules-based reviewer is a different shape of test. Kodus runs self-hosted with your team's standards loaded as configuration, so a rule whose condition never fires is a legitimate outcome the tool could report instead of generating a comment. Same question applies to it as to everything else: when the missing thing is a deleted validation, does it name the absence, or does it narrate the code that's still there? There's a tool-by-tool version of that check in [how to evaluate custom-standards support](https://aicodereview.io/blog/ai-code-review-that-follows-your-coding-rules-how-to-evaluate-custom-standards-s/), including whether the rules file even reaches the model.
 

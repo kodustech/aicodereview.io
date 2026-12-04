@@ -57,7 +57,7 @@ He's also blunt about Kodus, which he tested in the same run: Kodus and Mjolnir 
 
 **Cursor Bugbot** is the narrow one. It hunts bugs and says so. Cursor's own FAQ puts the average review at $1.00 to $1.50 depending on PR size, billed as usage on Individual and Teams plans rather than a separate subscription, and its page claims more than 70% of flags get resolved before merge. Narrow scope is why teams report low noise with it, and also why it won't cover standards or architecture.
 
-**GitHub Copilot code review** is the cheap second pass. It's bundled into paid Copilot plans, it's GitHub-only, and it never sets a blocking state, which I confirmed across 55 merged PRs in microsoft/vscode. Treat it as a reviewer that comments and let branch protection keep requiring a human approval.
+**GitHub Copilot code review** is the cheap second pass. It's bundled into paid Copilot plans, it runs on GitHub and Azure Repos only, and it never sets a blocking state, which I confirmed across 55 merged PRs in microsoft/vscode. Treat it as a reviewer that comments and let branch protection keep requiring a human approval.
 
 **Kodus** is the model-control option: AGPL-3.0 core, self-hosted via Docker Compose or Helm, or hosted at $10 per developer per month plus tokens you pay your provider directly at list price. Its own calculator puts a 30-developer team at $345 to $570 a month all-in depending on which model you point it at. You pick it for the BYOK path and the self-host story, and the license is a side effect. We covered the [license-vs-vibe audit](https://aicodereview.io/blog/open-source-ai-code-review-tools/) separately.
 

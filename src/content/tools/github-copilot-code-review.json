@@ -8,7 +8,7 @@
   "pricing": "Included from Copilot Pro $10/mo ($15 AI credits), Pro+ $39 ($70), Max $100 ($200); Business $19 and Enterprise $39/user/mo; metered AI credits since June 1, 2026 plus Actions minutes",
   "pricingUrl": "https://github.com/features/copilot/plans",
   "selfHosted": "none",
-  "selfHostedNote": "Cloud service; agentic checks can run on self-hosted Actions runners (ARC, Ubuntu x64) for GitHub repos, but that is compute placement, not self-hosting. The Azure Repos integration (public preview since Aug 26, 2026) is Microsoft-hosted only, billed through Azure Cost Management instead of GitHub AI credits.",
+  "selfHostedNote": "Cloud service; agentic checks can run on self-hosted Actions runners (ARC, Ubuntu x64) for GitHub repos, but that is compute placement, not self-hosting. The Azure Repos integration (generally available since Nov 17, 2026) is Microsoft-hosted only, billed in GitHub AI credits to the linked Azure subscription through Azure Cost Management, separate from Copilot plan credits.",
   "platforms": [
     "github",
     "azure-devops"

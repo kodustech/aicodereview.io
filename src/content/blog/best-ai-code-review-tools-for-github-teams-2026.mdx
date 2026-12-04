@@ -33,7 +33,7 @@ General rankings mislead a GitHub team most here, because the tools at the top o
 
 Cubic holds the highest coverage score in the directory at 7.5/9 and lists GitHub only. Its cross-repo reviews read up to five linked repositories during PR review, and `cubic.yaml` custom agents with sensitivity levels and ignore filters cover the monorepo case well. There's no published self-hosted or VPC deployment, and enterprise details sit behind a demo.
 
-GitHub Copilot code review is GitHub-only by name and design, scoring 2/9, and its mechanics deserve their own section. Gemini Code Assist's GitHub app auto-reviews pull requests with severity-ranked comments and committable fixes at 3/9, cloud-only.
+GitHub Copilot code review is GitHub-first by name and design (Azure Repos is its only other host), scoring 2/9, and its mechanics deserve their own section. Gemini Code Assist's GitHub app auto-reviews pull requests with severity-ranked comments and committable fixes at 3/9, cloud-only.
 
 Choosing one of those is a bet that your org stays on GitHub, and it's the wrong pick if the honest answer is "mostly".
 
@@ -46,11 +46,11 @@ Every profile on aicodereview.io runs the same rubric: nine standards, documente
 | Cubic | 7.5/9 | GitHub only. AI wiki indexes the repo; cross-repo reads up to 5 linked repos |
 | Augment Code | 6.5/9 | Review agent in the Cosmos platform, GitHub-native; other hosts via CLI |
 | Baz | 6.5/9 | Review agents with sandbox execution; Private Mode data-plane pod on Pro and Enterprise, full VPC on Enterprise |
-| Kodus | 6.5/9 | GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo; AGPL-3.0 with free full self-host, BYOK on every plan, auto-imports AGENTS.md and CLAUDE.md |
+| Kodus | 6.5/9 | GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo; AGPL-3.0 with free full self-host, BYOK on every plan, reads AGENTS.md and CLAUDE.md when enabled |
 | CodeAnt AI | 6.5/9 | Severity-ranked comments plus SAST; on-prem on Enterprise |
 | Entelligence AI | 6.5/9 | Codebase and team context, CLI pre-PR review; documented self-host into your own AWS account |
 | CodeRabbit | 6/9 | The provider matrix above is theirs; slop detection is documented for GitHub repositories |
-| Greptile | 4.5/9 | TREX writes and runs tests for a PR in a sandbox; GitHub and GitLab only, self-host on Enterprise |
+| Greptile | 4.5/9 | TREX writes and runs tests for a PR in a sandbox; runs on GitHub, GitLab, Bitbucket and Gitea, self-host on Enterprise |
 | Tabnine | 4.5/9 | Plain-language team rules; SaaS, VPC, on-prem and air-gapped options |
 | Semgrep | 4.5/9 | Deterministic engine with an AI triage assistant on top |
 | SonarQube | 4/9 | PR decoration plus LLM-generated fixes |
@@ -66,7 +66,7 @@ Coverage score is a shortlist tool. A 6.5 means the vendor documents six and a h
 
 Worth its own section because it's the tool a GitHub team is most likely to already have, and its documented behavior is more conditional than the feature name suggests.
 
-Availability spans github.com, the CLI, Mobile, VS Code, Visual Studio, Xcode, JetBrains IDEs, and Azure DevOps in public preview. The agentic capabilities (full project context gathering, and passing suggestions to the Copilot cloud agent) run on GitHub Actions runners. If Actions is unavailable or the workflows fail, reviews still generate but without the agentic features. If your org has disabled GitHub-hosted runners and you haven't configured self-hosted ones, you get the more limited review. That shows up as vaguer comments, not as an error message.
+Availability spans github.com, the CLI, Mobile, VS Code, Visual Studio, Xcode, JetBrains IDEs, and Azure DevOps, [generally available since November 17, 2026](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/). The agentic capabilities (full project context gathering, and passing suggestions to the Copilot cloud agent) run on GitHub Actions runners. If Actions is unavailable or the workflows fail, reviews still generate but without the agentic features. If your org has disabled GitHub-hosted runners and you haven't configured self-hosted ones, you get the more limited review. That shows up as vaguer comments, not as an error message.
 
 Cost has two parts: AI credits for the model call and Actions minutes for the agentic work. [GitHub's own documentation](https://docs.github.com/en/copilot/concepts/code-review/code-review) estimates $0.05 to $1 per review at Lite effort and $0.25 to $5 at Balanced, with consumption rising with pull request size and repository custom instructions. Attribution follows a rule worth reading before you switch automatic review on: an automatically requested review bills the PR author, a manual request bills the requester, a pull request authored by the Copilot cloud agent bills the human co-author first and the organization if that fails, and bot-authored pull requests bill the organization.
 

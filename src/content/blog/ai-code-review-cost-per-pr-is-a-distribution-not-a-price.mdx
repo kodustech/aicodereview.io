@@ -85,14 +85,14 @@ Report four numbers per bucket: cost per merge request, reviews per merge reques
 
 Same billing-surface criteria across the tools in [the directory](https://aicodereview.io/tools/):
 
-- **CodeRabbit** has no perpetual free tier. [Essentials is $24 per user per month billed annually, $30 monthly](https://www.coderabbit.ai/pricing), Team $48, Enterprise $72. That includes 5 PR reviews per developer per hour, and continued reviews bill at $0.25 per reviewed file. CodeRabbit Agent is $0.40 per agent minute.
-- **Greptile** is free for one active developer with 50 credits per month, then [$30 per seat with 50 credits per seat](https://www.greptile.com/pricing). Extra credits are $1 each, and a TREX review costs 3 credits. Pre-Series A startups get 50% off.
+- **CodeRabbit** has a [free plan](https://docs.coderabbit.ai/management/plans) that writes PR summaries only, with code reviews in the IDE and CLI. [Essentials is $24 per user per month billed annually, $30 monthly](https://www.coderabbit.ai/pricing), Team $48, Enterprise $72. That includes 5 PR reviews per developer per hour, and continued reviews bill at $0.25 per reviewed file. CodeRabbit Agent is $0.40 per agent minute.
+- **Greptile** is free for one active developer with 50 credits per month, then [charges per credit with no seat fee](https://www.greptile.com/pricing). Credits are $1 each, and a TREX run costs 3 credits on top of the review. Pre-Series A startups get free monthly credits for six months.
 - **GitHub Copilot code review** bills as premium requests, which is the surface the $0.90-per-review setup above was riding.
 - **Kodus** is AGPLv3 with a free self-hosted Community plan against any OpenAI-compatible model and no per-seat meter. Your cost is your model bill plus the deployment, which makes per-MR cost legible because you can see every token.
 
 Cloudflare's own stack is the same shape at a larger scale: AI Gateway for routing and cost tracking, Workers AI for open-weight inference, and a GitLab CI component teams include with one line. Their [internal AI engineering stack writeup](https://blog.cloudflare.com/internal-ai-engineering-stack) has the platform layout, including the 241 billion tokens routed through their gateway in a month.
 
-The comparison rule is to line up four things: the unit (per review, per merge request, per seat, per credit), the included volume, the overage rate, and the re-review behavior. A $24 seat with a $0.25 per-file overage is not the same product as a $30 seat with 50 credits, even when both land near $30 a month on the invoice.
+The comparison rule is to line up four things: the unit (per review, per merge request, per seat, per credit), the included volume, the overage rate, and the re-review behavior. A $24 seat with a $0.25 per-file overage is not the same product as a $1 credit with no seat fee, even when both land near $30 a month on the invoice.
 
 ## What to put in the procurement doc
 

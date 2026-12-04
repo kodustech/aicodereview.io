@@ -25,7 +25,7 @@
     },
     "02-rule-centric": {
       "status": "yes",
-      "note": "Plain-language Kody Rules with global-repo-directory scope; auto-imports .cursorrules, CLAUDE.md, AGENTS.md, etc."
+      "note": "Plain-language Kody Rules with global-repo-directory scope; optionally reads .cursorrules, CLAUDE.md, AGENTS.md, etc. and flags changes that break them."
     },
     "03-dual-workflow": {
       "status": "partial",

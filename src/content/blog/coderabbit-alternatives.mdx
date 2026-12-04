@@ -9,7 +9,7 @@ faq:
   - q: "Why do teams switch away from CodeRabbit?"
     a: "The three complaints that come up most are comment noise (nitpicks that bury real findings), pricing changes (the Lite and Pro Legacy plans were retired in June 2026; the lineup is now Essentials at $24/dev/month annual, Team at $48, and a newer Advanced tier at $72), and the fact that self-hosting is only available on the custom-priced Enterprise tier. Teams that need model control (BYOK) also can't get it on standard SaaS plans."
   - q: "What is the best open-source CodeRabbit alternative?"
-    a: "Kodus (AGPLv3) and Qodo's PR-Agent (MIT) are the two serious open-source options. Kodus is a full review platform with plain-language rules, BYOK, and self-hosting via Docker Compose or Helm. PR-Agent is a leaner command-driven tool you run with your own API keys. Pick Kodus if you want a product, PR-Agent if you want a building block."
+    a: "Kodus (AGPLv3) and PR-Agent (MIT, community-maintained) are the two serious open-source options. Kodus is a full review platform with plain-language rules, BYOK, and self-hosting via Docker Compose or Helm. PR-Agent is a leaner command-driven tool you run with your own API keys. Pick Kodus if you want a product, PR-Agent if you want a building block."
   - q: "Is there a free CodeRabbit alternative?"
     a: "Yes. Greptile's free tier includes 50 review credits per month for one developer, GitHub Copilot code review is bundled into paid Copilot plans starting at $10/month, and self-hosting an open-source tool like Kodus or PR-Agent costs only your infrastructure and LLM API usage."
   - q: "Which CodeRabbit alternatives can be self-hosted?"
@@ -17,7 +17,7 @@ faq:
   - q: "Which alternative produces the least review noise?"
     a: "Cursor BugBot is the most deliberately narrow — it hunts bugs and security issues rather than commenting on style. Beyond tool choice, noise is mostly a configuration problem: tools with strong rule systems (Kodus's Kody Rules, Greptile's custom rules, Copilot's instructions files) let you define what's worth flagging instead of accepting generic defaults."
   - q: "Which tools support GitLab, Bitbucket, or Azure DevOps?"
-    a: "Kodus supports GitHub, GitLab, Bitbucket, Azure Repos, and Forgejo. Qodo's PR-Agent covers GitHub, GitLab, Bitbucket, Azure DevOps, and Gitea. Cursor BugBot covers GitHub, GitLab, Bitbucket, and Azure DevOps (limited). Greptile supports GitHub and GitLab only. Graphite and Copilot code review are GitHub-centric."
+    a: "Kodus supports GitHub, GitLab, Bitbucket, Azure Repos, and Forgejo. PR-Agent covers GitHub, GitLab, Bitbucket, Azure DevOps, and Gitea. Cursor BugBot covers GitHub, GitLab, Bitbucket, and Azure DevOps Services. Greptile supports GitHub, GitLab, Bitbucket and Gitea. Graphite and Copilot code review are GitHub-centric."
   - q: "How much does AI code review cost per developer in 2026?"
     a: "Roughly $10-72 per developer per month for SaaS seats, or $1-2 per review on usage-based models. As of October 2026: Copilot from $10, Graphite $20-40, CodeRabbit $24-72 across four tiers, Qodo around $30/month base plus credits, BugBot around $1.00-1.50 per run (bundled only from Cursor's $30/month Premium plan). Greptile dropped its $30/seat base fee for pure usage billing at $1/credit. Self-hosted open-source tools cost infrastructure plus LLM tokens at provider list price."
 ---
@@ -62,7 +62,7 @@ Before the tool list: switching review bots because the old one was noisy, only 
 
 ### 1. Kodus — open source, self-hosted, bring your own keys
 
-**What it is:** [Kodus](https://github.com/kodustech/kodus-ai) is an open-source (AGPLv3) AI code review platform, positioned explicitly as the open-source alternative to CodeRabbit. Its core ideas: **Kody Rules** let you define review standards in plain language (and sync existing rule files from Cursor, Copilot, or Claude setups), **BYOK on every plan** means you connect your own OpenAI, Anthropic, Gemini, or OpenAI-compatible keys and pay providers at list price with zero markup, and self-hosting works via Docker Compose or Helm with no seat minimums. It supports GitHub, GitLab, Bitbucket, Azure Repos, and Forgejo — the broadest platform coverage on this list — plus a CLI for local and CI review. It can also pull business context from Jira, Linear, and Notion to check a PR against what the ticket actually asked for.
+**What it is:** [Kodus](https://github.com/kodustech/kodus-ai) is an open-source (AGPLv3) AI code review platform, positioned explicitly as the open-source alternative to CodeRabbit. Its core ideas: **Kody Rules** let you define review standards in plain language (and, when enabled, check changes against existing rule files from Cursor, Copilot, or Claude setups), **BYOK on every plan** means you connect your own OpenAI, Anthropic, Gemini, or OpenAI-compatible keys and pay providers at list price with zero markup, and self-hosting works via Docker Compose or Helm with no seat minimums. It supports GitHub, GitLab, Bitbucket, Azure Repos, and Forgejo — the broadest platform coverage on this list — plus a CLI for local and CI review. It can also pull business context from Jira, Linear, and Notion to check a PR against what the ticket actually asked for.
 
 **Pros:**
 
@@ -75,7 +75,7 @@ Before the tool list: switching review bots because the old one was noisy, only 
 
 - Younger product with a smaller community (1,300+ GitHub stars) than CodeRabbit's ecosystem.
 - Self-hosting means you own the ops: deployment, upgrades, and LLM key management are your job.
-- Fewer auxiliary extras than CodeRabbit Pro Plus (no docstring generator or merge-conflict resolver).
+- Fewer auxiliary extras than CodeRabbit's higher tiers (no docstring generator or merge-conflict resolver).
 
 **Pricing (re-verified October 2026, unchanged):** Self-hosting the AGPL core is free — you pay infrastructure and your own LLM usage. Kodus Cloud offers a 14-day trial with up to 35 PR reviews, no credit card; see current cloud pricing on [kodus.io](https://kodus.io).
 
@@ -92,11 +92,11 @@ Before the tool list: switching review bots because the old one was noisy, only 
 - The most serious attempt at whole-codebase context in the market — genuinely different from diff-plus-retrieval approaches.
 - TREX sandbox testing is a unique capability: it doesn't just guess a bug exists, it tries to demonstrate it.
 - Strong agent-ecosystem integrations: MCP, a Claude Code plugin, one-click IDE fixes.
-- Free for qualifying MIT/Apache open-source projects; 50% startup discount for pre-Series A companies under $2M revenue.
+- Free for qualifying non-commercial open-source projects under an OSI-approved license; [pre-Series A startups get free monthly credits for six months](https://www.greptile.com/pricing).
 
 **Cons:**
 
-- GitHub and GitLab only. No Bitbucket, no Azure DevOps.
+- Connects to [GitHub, GitLab, Bitbucket and Gitea](https://www.greptile.com/docs/introduction).
 - Every review draws down credits at $1 each — Greptile dropped its flat seat fee in late 2026, so [cost now tracks volume and review depth directly](https://aicodereview.io/blog/best-greptile-alternatives-for-ai-code-review-2026/) instead of headcount.
 - Mixed community reports on precision — [one detailed HN thread](https://news.ycombinator.com/item?id=46777079) called its output "pretty much pure noise," with confidence scores lending false credibility to wrong findings. Others report much better results. Tune before you trust.
 - Closed source, cloud-first; self-hosting only on the custom Enterprise tier.
@@ -107,7 +107,7 @@ Before the tool list: switching review bots because the old one was noisy, only 
 
 ### 3. Qodo — enterprise platform with an MIT-licensed core
 
-**What it is:** Qodo's review product grew out of [PR-Agent](https://github.com/qodo-ai/pr-agent), the MIT-licensed open-source tool known for its command-driven workflow (`/describe`, `/review`, `/improve`, `/ask`). PR-Agent remains community-maintained and self-hostable with your own API keys across GitHub, GitLab, Bitbucket, Azure DevOps, and Gitea. The commercial Qodo platform layers on agentic PR review, unlimited rules, analytics, and enterprise deployment.
+**What it is:** Qodo's review product grew out of [PR-Agent](https://github.com/The-PR-Agent/pr-agent), the MIT-licensed open-source tool known for its command-driven workflow (`/describe`, `/review`, `/improve`, `/ask`). PR-Agent remains community-maintained and self-hostable with your own API keys across GitHub, GitLab, Bitbucket, Azure DevOps, and Gitea. The commercial Qodo platform layers on agentic PR review, unlimited rules, analytics, and enterprise deployment.
 
 **Pros:**
 
@@ -159,7 +159,7 @@ Before the tool list: switching review bots because the old one was noisy, only 
 **Cons:**
 
 - Billing became genuinely complicated in 2026: reviews now consume [GitHub AI Credits based on token usage](https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/) *plus* GitHub Actions minutes for agentic context gathering. Budgeting requires monitoring, not arithmetic.
-- GitHub only (Azure DevOps in public preview). No GitLab, no Bitbucket.
+- GitHub and Azure DevOps ([Azure Repos generally available since November 17, 2026](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/)). No GitLab, no Bitbucket.
 - No model choice, and depth trails the specialists — GitHub's own docs position it as an assistant, not a replacement for human review.
 - Won't review dependency manifests, lock files, or SVGs.
 
@@ -217,8 +217,8 @@ Re-verified against vendor pages, October 2026:
 | **Kodus** | Free (self-host) | Yes, any plan (Docker/Helm) | Yes, every plan | GitHub, GitLab, Bitbucket, Azure Repos, Forgejo | AGPLv3 |
 | **Greptile** | Free (50 credits); then $1/credit, no seat fee | Enterprise only | No | GitHub, GitLab | No |
 | **Qodo / PR-Agent** | Free (PR-Agent); $30/mo + credits | PR-Agent: yes; platform: enterprise | PR-Agent: yes | GitHub, GitLab, Bitbucket, Azure DevOps, Gitea | PR-Agent: MIT |
-| **Cursor BugBot** | Usage-based (~$1.00-1.50/run, vendor est.) | No | No | GitHub, GitLab, Bitbucket, Azure DevOps (limited) | No |
-| **Copilot code review** | With Copilot from $10/mo | No | No | GitHub (Azure DevOps preview) | No |
+| **Cursor BugBot** | Usage-based (~$1.00-1.50/run, vendor est.) | No | No | GitHub, GitLab, Bitbucket, Azure DevOps Services | No |
+| **Copilot code review** | With Copilot from $10/mo | No | No | GitHub, Azure DevOps | No |
 | **Graphite** | $20/user/mo; unlimited AI at $40 | No | No | GitHub (GHES on Enterprise) | No |
 | **Panto** | Not published for code review; contact vendor | Enterprise on-prem | No | GitHub, GitLab, Bitbucket, Azure DevOps | No |
 
@@ -236,7 +236,7 @@ Then run a two-week trial against your five gnarliest recent PRs — the ones wi
 
 If you've already invested months teaching CodeRabbit your preferences, don't throw that away when you switch. Three practical notes from teams that have made the move:
 
-- **Export your rules first.** Whatever you've encoded in CodeRabbit's custom instructions and path filters is a distilled statement of your team's standards. Most alternatives accept something equivalent: Kodus syncs existing rule files from Cursor/Copilot/Claude setups and expresses standards as plain-language Kody Rules, BugBot reads `.cursor/BUGBOT.md`, Copilot reads `copilot-instructions.md`, and Greptile takes plain-English rules. Porting these on day one is the single highest-leverage migration step — a rule-centric setup transfers; vibes don't.
+- **Export your rules first.** Whatever you've encoded in CodeRabbit's custom instructions and path filters is a distilled statement of your team's standards. Most alternatives accept something equivalent: Kodus can read existing rule files from Cursor/Copilot/Claude setups and flag changes that break them, and enforces standards written as plain-language Kody Rules, BugBot reads `.cursor/BUGBOT.md`, Copilot reads `copilot-instructions.md`, and Greptile takes plain-English rules. Porting these on day one is the single highest-leverage migration step — a rule-centric setup transfers; vibes don't.
 - **Run both tools in parallel for two weeks.** Set the new tool to comment-only on a subset of repos while CodeRabbit keeps running. Compare what each catches and what each fabricates on the same PRs. This costs almost nothing on usage-based or free tiers and replaces opinion with evidence.
 - **Decide who owns tuning.** Every tool on this list degrades into noise or silence without an owner. Assign one engineer to review the reviewer for the first month — adjusting rules when the bot flags something dumb twice. Teams that skip this step churn through three tools and conclude the category is hype.
 

@@ -47,7 +47,7 @@ The check takes an afternoon and needs no tooling beyond access to the settings 
 
 ## What to do when the families match
 
-If the same family sits on both sides, change one side. Switching the review model is usually the cheaper move, since one reviewer covers every generator. Tools that let you pick the review model make this a configuration change: the open-source [PR-Agent](https://github.com/qodo-ai/pr-agent) [accepts any model reachable through LiteLLM](https://docs.pr-agent.ai/usage-guide/changing_a_model/), and Kodus lets you [choose which model runs each review task with your own provider keys](https://docs.kodus.io/en/how_to_use/byok).
+If the same family sits on both sides, change one side. Switching the review model is usually the cheaper move, since one reviewer covers every generator. Tools that let you pick the review model make this a configuration change: the open-source [PR-Agent](https://github.com/The-PR-Agent/pr-agent) [accepts any model reachable through LiteLLM](https://docs.pr-agent.ai/usage-guide/changing_a_model/), and Kodus lets you [choose which model runs each review task with your own provider keys](https://docs.kodus.io/en/how_to_use/byok).
 
 Then add a signal that shares no weights with either side. A test that executes the change, a type checker, a linter or a dependency scanner doesn't care which model wrote the diff, which is why [AI review and static analysis do different jobs](https://aicodereview.io/blog/ai-code-review-vs-static-analysis/). Treat an LLM reviewer's approval as one input to the human reviewer, and treat two LLM approvals from related models as closer to one.
 

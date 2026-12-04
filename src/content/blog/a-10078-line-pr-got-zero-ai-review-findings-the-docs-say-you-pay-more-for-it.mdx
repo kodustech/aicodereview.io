@@ -89,7 +89,7 @@ Once you're measuring output-per-input, the differences between reviewers stop b
 - Can you raise the effort per PR, and does raising it change the findings count or only the cost? Test both. If the count doesn't move, you're paying for a longer explanation of the same pass.
 - Can you change the behavior yourself? This is where self-hosting and model control matter. [Kodus](https://aicodereview.io/tools/kodus/) runs self-hosted or cloud with your own model keys and org-wide rules, so the per-PR behavior is a configuration you own. [CodeRabbit](https://aicodereview.io/tools/coderabbit/) and [Greptile](https://aicodereview.io/tools/greptile/) both index the repo for context, which is a different lever on the same problem. [GitHub Copilot code review](https://aicodereview.io/tools/github-copilot-code-review/) exposes the effort level but not the pass structure.
 
-Match those against how your queue actually looks. If your median PR is 6 files and 190 lines, which is what I measured here, the flatness barely matters and catch rate is the right metric. If your p90 is a 30-file agent PR, output-per-input is the metric, and a vendor that can't state its coverage can't be evaluated on it.
+Match those against how your queue actually looks. If your median PR is 6 files and 190 lines, the flatness barely matters and catch rate is the right metric. If your p90 is a 30-file agent PR, output-per-input is the metric, and a vendor that can't state its coverage can't be evaluated on it.
 
 ## The decision criterion
 
