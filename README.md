@@ -2,7 +2,7 @@
 
 An independent directory of AI code review tools, each scored against a public 9-pillar standard, plus head-to-head comparisons, guides, a glossary and a blog. Funded by [Kodus](https://kodus.io), who build one of the listed tools and are scored by the same rubric.
 
-Built with [Astro 5](https://astro.build) + Tailwind 4, deployed on Vercel. Pages are prerendered (static HTML on the CDN); only `/api/*` runs on demand as a serverless function.
+Built with [Astro 5](https://astro.build) + Tailwind 4, deployed on Cloudflare Pages. Pages are prerendered (static HTML on the CDN); only `/api/*` runs on demand as a Pages Function.
 
 ## Structure
 
@@ -38,7 +38,7 @@ src/
 | :-- | :-- |
 | `npm install` | Install dependencies |
 | `npm run dev` | Dev server at `localhost:4321` |
-| `npm run build` | Build (static pages + `.vercel/output` with the `/api` function) |
+| `npm run build` | Build to `dist/` (static pages + `_worker.js` with the `/api` function) |
 
 ## Scoring
 

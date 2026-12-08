@@ -4,14 +4,13 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import { sitemapSerialize } from './scripts/sitemap-lastmod.mjs';
 
-// Old slugs that now live at src/pages/blog/<slug>.astro as SSR routes issuing
-// a real 301 (see those files for why: the static `redirects` map above can't
-// produce a true redirect for the indexed trailing-slash spelling). They're
-// real Astro pages, so the sitemap integration would otherwise list them
-// alongside the posts they redirect to.
+// Old slugs that 301 to their renamed posts through public/_redirects (both
+// the slash and no-slash spellings). Kept out of the sitemap so a stray page
+// or stub under these paths can never be listed next to the posts they
+// redirect to.
 const REDIRECT_ONLY_BLOG_SLUGS = [
   'coderabbit-alternatives-7-tools-compared',
   'best-ai-code-review-tools-12-tools-compared',
@@ -24,9 +23,10 @@ const REDIRECT_ONLY_BLOG_SLUGS = [
 export default defineConfig({
   site: 'https://aicodereview.io',
   // Static by default; only routes that opt out (export const prerender = false),
-  // like /api/posts, become Vercel serverless functions.
+  // like /api/posts, run as a Cloudflare Pages Function. Every other page is a
+  // static file served from the CDN without invoking the function.
   output: 'static',
-  adapter: vercel(),
+  adapter: cloudflare({ imageService: 'passthrough' }),
   // The home page is now the directory itself; /tools kept its authority by
   // pointing at it rather than serving a second copy of the same list.
   // /tools is a 301 to the home page, which is now the directory itself.
