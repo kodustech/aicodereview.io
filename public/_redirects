@@ -1,0 +1,22 @@
+# Cloudflare Pages redirects. Rules here win over static files with the same
+# path, so the trailing-slash spellings below override the meta-refresh stubs
+# in public/tools/ and public/blog/<old-slug>/ with a real 301.
+
+# Renamed blog slugs (were SSR routes issuing a 301).
+/blog/ai-code-review-statistics-2026-sourced-data /blog/ai-code-review-statistics/ 301
+/blog/ai-code-review-statistics-2026-sourced-data/ /blog/ai-code-review-statistics/ 301
+/blog/best-ai-code-review-tools-12-tools-compared /blog/best-ai-code-review-tools/ 301
+/blog/best-ai-code-review-tools-12-tools-compared/ /blog/best-ai-code-review-tools/ 301
+/blog/coderabbit-alternatives-7-tools-compared /blog/coderabbit-alternatives/ 301
+/blog/coderabbit-alternatives-7-tools-compared/ /blog/coderabbit-alternatives/ 301
+/blog/coderabbit-vs-greptile-which-to-pick-in-2026 /blog/coderabbit-vs-greptile/ 301
+/blog/coderabbit-vs-greptile-which-to-pick-in-2026/ /blog/coderabbit-vs-greptile/ 301
+/blog/cursor-bugbot-vs-coderabbit-2026-comparison /blog/cursor-bugbot-vs-coderabbit/ 301
+/blog/cursor-bugbot-vs-coderabbit-2026-comparison/ /blog/cursor-bugbot-vs-coderabbit/ 301
+
+# Trailing-slash spellings of the redirects in astro.config.mjs (the adapter
+# writes the no-slash ones).
+/tools/ / 301
+/blog/pullfrog-vs-coderabbit-the-harness-not-the-model-is-the-review/ /blog/pullfrog-vs-coderabbit-dont-compare-the-wrong-thing/ 301
+/blog/pullfrog-vs-coderabbit-what-a-byok-bot-actually-changes-for-ai-code-review/ /blog/pullfrog-vs-coderabbit-dont-compare-the-wrong-thing/ 301
+/blog/how-to-actually-evaluate-an-ai-code-review-tool/ /blog/fluent-but-structurally-wrong-ai-code-review-failure-mode/ 301

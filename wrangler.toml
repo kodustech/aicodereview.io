@@ -1,0 +1,6 @@
+# Cloudflare Pages project settings. Pages reads this file at build time.
+name = "aicodereview"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+# Buffer and process.env in the Content API (src/pages/api/posts.ts).
+compatibility_flags = ["nodejs_compat"]

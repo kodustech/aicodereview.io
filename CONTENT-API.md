@@ -63,6 +63,6 @@ curl -X POST https://aicodereview.io/api/posts \
 ## Running
 
 - **Dev:** `CONTENT_API_KEY=test npm run dev` → POST to `http://localhost:4321/api/posts`, post appears immediately.
-- **Production (Vercel):** `/api/posts` deploys as a serverless function automatically. Set `CONTENT_API_KEY` + `GITHUB_TOKEN` in the Vercel project's environment variables so posts are committed to the repo and redeployed; without `GITHUB_TOKEN` the API refuses writes (serverless filesystems are ephemeral) and returns 503.
+- **Production (Cloudflare Pages):** `/api/posts` deploys as a Pages Function automatically. Set `CONTENT_API_KEY` + `GITHUB_TOKEN` as secrets in the Pages project (Settings → Variables and Secrets) so posts are committed to the repo and redeployed; without `GITHUB_TOKEN` the API refuses writes (there is no writable filesystem in production) and returns 503.
 
 > Note: because pages are prerendered at build time, a post accepted in production is live **after the deploy pipeline rebuilds** (usually 1–3 min), not instantly. That trade-off is deliberate: static HTML is what makes the SEO fast and cacheable.

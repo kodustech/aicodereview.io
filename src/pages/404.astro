@@ -1,0 +1,18 @@
+---
+// Static 404 page. Cloudflare Pages serves dist/404.html with a 404 status for
+// any path without a file; without it, unknown URLs would fall back to the home
+// page with a 200 (a soft 404 for search engines).
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found | aicodereview.io" description="This page does not exist.">
+	<section class="max-w-3xl mb-12">
+		<p class="eyebrow mb-4">404</p>
+		<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-balance text-stone-900 dark:text-zinc-50 mb-5 leading-none">
+			Page not found
+		</h1>
+		<p class="text-lg text-stone-600 dark:text-zinc-400 text-pretty leading-relaxed">
+			This page does not exist or has moved. <a href="/" class="underline underline-offset-4 decoration-accent-600 decoration-2">Browse the tool directory</a> or <a href="/blog/" class="underline underline-offset-4 decoration-accent-600 decoration-2">read the blog</a>.
+		</p>
+	</section>
+</Layout>
