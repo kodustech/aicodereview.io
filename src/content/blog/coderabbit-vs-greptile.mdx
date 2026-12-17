@@ -7,11 +7,11 @@ category: "comparison"
 tags: ["coderabbit", "greptile", "comparison", "ai-code-review", "pricing"]
 faq:
   - q: "Which is better, CodeRabbit or Greptile?"
-    a: "Neither wins outright. CodeRabbit is the broader platform — summaries, linters, SAST, four git platforms, IDE and CLI reviews — at flat per-seat pricing. Greptile bets everything on whole-codebase context via its graph index and catches cross-file issues diff-focused tools miss. Pick CodeRabbit for breadth and predictable cost, Greptile for depth on GitHub/GitLab."
+    a: "Neither wins outright. CodeRabbit is the broader platform (summaries, linters, SAST, four git platforms, IDE and CLI reviews) at a per-review price. Greptile bets everything on whole-codebase context via its graph index and catches cross-file issues diff-focused tools miss. Pick CodeRabbit for breadth and a per-review price that doesn't change with review depth, Greptile for depth on GitHub/GitLab."
   - q: "Does Greptile really read my whole codebase?"
     a: "It indexes it. Greptile builds a graph index of your repositories, then review agents traverse that graph to assess how a change affects code outside the diff. That's materially deeper than diff-plus-retrieval, but indexing isn't understanding — community reports on precision are mixed, so trial it on your own code."
   - q: "Which is cheaper for a small team?"
-    a: "Depends on volume. As of October 2026, CodeRabbit's Essentials tier (formerly Pro) is $24/dev/month billed annually, flat. Greptile dropped its $30/seat/month base fee in late 2026 for pure pay-per-credit pricing: $1 per credit, no seats, with a free 50-credits/month tier for one developer and a review costing 1 to 10 credits depending on depth. Low PR volume favors Greptile's free tier or light credit usage; steady, high-volume teams favor CodeRabbit's flat seat."
+    a: "Depends on volume. As of December 2026, CodeRabbit's Essentials tier is $1 per review of up to 25 files, with every re-review counted separately. Greptile dropped its $30/seat/month base fee in late 2026 for pure pay-per-credit pricing: $1 per credit, no seats, with a free 50-credits/month tier for one developer and a review costing 1 to 10 credits depending on depth. Low PR volume favors Greptile's free tier or light credit usage. At higher volume, deep reviews favor CodeRabbit, where depth doesn't change the price, and large PRs favor Greptile's Base tier, where file count doesn't."
   - q: "Can CodeRabbit or Greptile be self-hosted?"
     a: "Both gate self-hosting behind custom-priced Enterprise tiers. Neither offers it at standard prices. If self-hosting is a hard requirement rather than a negotiation, look at open-source options like Kodus (AGPLv3) or PR-Agent (MIT, community-maintained), which anyone can deploy."
   - q: "Do they support Bitbucket or Azure DevOps?"
@@ -22,15 +22,15 @@ faq:
     a: "Neither tool offers bring-your-own-key on standard plans — both run opaque model pipelines and bill you at their margin. If controlling model choice and paying providers directly matters, that's a structural reason to look at BYOK-first tools like Kodus instead."
 ---
 
-CodeRabbit and Greptile are both top-tier AI code reviewers solving different problems: CodeRabbit is a broad review platform — summaries, linters, standards, four git platforms — while Greptile is a depth play, indexing your whole codebase into a graph so its agents catch cross-file breakage that diff-focused reviewers miss. Pick CodeRabbit for breadth and flat pricing, Greptile for context depth on GitHub or GitLab — and neither if you need self-hosting or model control without an enterprise contract. Everything below was re-verified against vendor pages as of October 2026.
+CodeRabbit and Greptile are both top-tier AI code reviewers solving different problems: CodeRabbit is a broad review platform — summaries, linters, standards, four git platforms — while Greptile is a depth play, indexing your whole codebase into a graph so its agents catch cross-file breakage that diff-focused reviewers miss. Pick CodeRabbit for breadth and per-review pricing, Greptile for context depth on GitHub or GitLab, and neither if you need self-hosting or model control without an enterprise contract. Everything below was re-verified against vendor pages as of October 2026.
 
 ## TL;DR comparison
 
 | | CodeRabbit | Greptile |
 |---|---|---|
 | **Core approach** | Full-spectrum PR review: summaries, walkthroughs, linters/SAST, inline comments | Graph index of the codebase + parallel review agents |
-| **Entry pricing** | Free tier; Essentials $24/dev/mo (annual) | Free tier (50 credits, 1 dev); then $1/credit, no seat fee |
-| **Overage model** | Hourly rate limits per tier, plus $0.25/file above that | Pure usage: every review costs 1–10 credits at $1 each, depending on depth |
+| **Entry pricing** | Free tier; Essentials $1/review (up to 25 files) | Free tier (50 credits, 1 dev); then $1/credit, no seat fee |
+| **Overage model** | Per review: each extra 25-file block counts as another review, and every re-review counts | Pure usage: every review costs 1–10 credits at $1 each, depending on depth |
 | **Git platforms** | GitHub, GitLab, Azure DevOps, Bitbucket | GitHub, GitLab |
 | **Self-hosting** | Enterprise only | Enterprise only |
 | **BYOK / model choice** | No | No |
@@ -58,19 +58,18 @@ Both tools have vocal fans and detailed public complaints, which is itself infor
 
 Two takeaways for evaluators. First, both tools improve substantially with explicit rules — plain-English custom rules on Greptile, instructions and profiles on CodeRabbit — which is why we treat [rule-centric review](/standards/02-rule-centric) as a core standard rather than an advanced feature. Second, judge candidates on [actionability](/standards/08-actionability): what fraction of comments would a senior engineer act on? Run both on your five hardest recent PRs and count. It's the only benchmark that transfers to your team.
 
-## Pricing: flat seats vs metered credits
+## Pricing: per review vs per credit
 
-As of October 2026, from the vendors' own pricing pages:
+From the vendors' own pricing pages (CodeRabbit as of December 2026, Greptile as of October 2026):
 
 **[CodeRabbit](https://www.coderabbit.ai/pricing):**
 
-- **Free** — $0, scoped to public/open-source repos: PR summarization, IDE/CLI reviews, a 14-day trial of the paid tiers.
-- **Essentials** (formerly Pro) — $24/dev/month billed annually: linters/SAST, Jira/Linear, agentic chat, analytics; rate-limited to 5 reviewed PRs per developer per hour.
-- **Team** (formerly Pro Plus) — $48/dev/month billed annually: adds pre-merge checks, unit test generation, merge conflict resolution; 8 reviews/dev/hour.
-- **Advanced** — $72/dev/month, a newer tier above Team; 10 reviews/dev/hour.
-- **Enterprise** — custom: SSO, RBAC, audit logs, self-hosting; 12 reviews/dev/hour.
+- **Free.** $0 for unlimited public and private repos: PR summaries, plus reviews in the VS Code extension and CLI. Open-source projects get free access on public repos.
+- **Essentials.** $1 per review of up to 25 files, with core reviews, Triage, and Explain.
+- **Advanced.** $3 per review of up to 50 files. Adds CodeRabbit Secure: PR security review with merge blocking, Blast Radius, and an Attack Surface Map.
+- **Enterprise.** Custom: 100 files per review, SSO, audit logs, custom roles, and self-hosting.
 
-Every tier now also carries a $0.25-per-reviewed-file overage charge above its hourly cap, subject to an admin-set limit. CodeRabbit retired its cheaper Lite plan in June 2026 ([announcement](https://kb.coderabbit.ai/articles/2508018126-sunset-of-lite-and-pro-legacy-subscription-plans)) and renamed Pro/Pro Plus to Essentials/Team since, so the floor for paid team plans is still $24 — just under a new name.
+Paid plans bill in Carrots (1 Carrot = $1). A review that runs past the file block counts as another review, partial blocks included, so 26 files on Essentials is two reviews and $2, and reviews over 500 files are skipped. Every re-review counts separately, automatic reviews pause after five reviewed pushes by default, and admins can set spending caps. There's no per-developer hourly limit. CodeRabbit Agent and Deep Scan draw from the same Carrot balance, at a cost that varies by task.
 
 **[Greptile](https://www.greptile.com/pricing):**
 
@@ -79,7 +78,7 @@ Every tier now also carries a $0.25-per-reviewed-file overage charge above its h
 - **Enterprise** — custom: self-hosting (GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea, or Perforce), SSO/SAML, GHES support.
 - Free for qualifying non-commercial open-source projects under an OSI-approved license; pre-Series A startups under $2M revenue get 500 free credits/month for six months.
 
-**The math that matters:** a 10-developer team merging ~15 PRs per developer per month — 150 reviews — sits comfortably inside CodeRabbit Essentials at a flat $240/month. The same 150 reviews on Greptile cost $150/month if every one stays at the Base tier, but scale toward $1,500/month if the team routes everything through the 10-credit Apex tier instead. That's the real shift: Greptile no longer has a flat base fee at all, so its bill is now a direct, continuous function of volume and review depth rather than a seat count with an included allotment. Conversely, a 3-person team shipping 20 PRs a month might ride Greptile's free 50-credit tier or pay only a few dollars in overage — far cheaper than CodeRabbit's per-developer billing. Metered pricing scales linearly with usage; flat seats don't. Model your own PR volume and expected review depth before deciding — our guide to [evaluating AI code review tools](/blog/how-to-evaluate-ai-code-review-tools) has a worksheet for exactly this.
+**The math that matters:** a 10-developer team merging ~15 PRs per developer per month, 150 reviews, pays $150/month on CodeRabbit Essentials if every PR has 25 files or fewer and gets one review. If each PR gets a second reviewed push, that doubles to $300 (150 × 2 × $1). The same 150 reviews on Greptile cost $150/month if every one stays at the Base tier, but scale toward $1,500/month if the team routes everything through the 10-credit Apex tier instead. That's the real shift: neither vendor bills by seat count, so both bills are a direct, continuous function of volume. The second variable differs. On CodeRabbit it's PR size (a 40-file PR is two $1 reviews on Essentials), and on Greptile it's review depth (1 to 10 credits per review). Conversely, a 3-person team shipping 20 PRs a month might ride Greptile's free 50-credit tier, while the same 20 reviews cost $20 on CodeRabbit Essentials. Model your own PR volume and expected review depth before deciding — our guide to [evaluating AI code review tools](/blog/how-to-evaluate-ai-code-review-tools) has a worksheet for exactly this.
 
 ## Integrations and platform support
 
@@ -99,9 +98,9 @@ Onboarding is quick for both — OAuth the git org, pick repos, get reviews on t
 
 **How they learn:** CodeRabbit's learnings accumulate from direct interaction — reply to a comment telling it a pattern is fine, and it stops flagging that pattern. Greptile learns by reading your team's organic PR comments, which is lower-effort but less steerable: you can't easily tell it to *unlearn* something. Both support explicit rules, which beat implicit learning for anything you actually care about — write the rule instead of hoping the model infers it.
 
-**Throughput ceilings:** CodeRabbit's are temporal — 5 reviews per developer per hour on Essentials, which bites during release-day merge trains. Greptile's are financial — every review spends credits at $1 each with no flat allotment to buffer a spike, which bites the moment volume climbs. Decide which failure mode your team tolerates better: a delayed review or a surprise line item.
+**Throughput ceilings:** neither tool caps reviews per developer per hour. CodeRabbit's limits sit on the pull request: automatic reviews pause after five reviewed pushes by default (admins can change that), and reviews over 500 files are skipped. Both bills climb with volume, CodeRabbit's at $1 per 25-file block on Essentials and Greptile's at 1 to 10 credits per review, with no flat allotment to buffer a spike on either. Decide which your team tolerates better: a long PR that stops getting automatic re-reviews, or a line item that swings with review depth.
 
-**Watching the spend:** on Greptile, someone should own credit monitoring full stop now that there's no flat allotment to absorb a busy week — every review, at every tier, draws down the balance. On CodeRabbit, cost is fixed but attention isn't — someone should own tuning the comment volume so the team keeps reading the output. Neither tool stays good unattended.
+**Watching the spend:** on Greptile, someone should own credit monitoring full stop now that there's no flat allotment to absorb a busy week — every review, at every tier, draws down the balance. On CodeRabbit, someone should own the spending cap and the comment volume, so the bill stays bounded and the team keeps reading the output. Neither tool stays good unattended.
 
 ## Self-hosting and data control
 
@@ -115,14 +114,14 @@ For regulated teams this usually plays out one of two ways: you negotiate an ent
 
 - **You're on Bitbucket or Azure DevOps.** Greptile doesn't support them.
 - **You want one tool doing many jobs** — summaries, linters, SAST, docstrings, ticket cross-checks — and you'll invest in tuning its volume down.
-- **You want predictable billing.** Flat per-seat pricing with known rate limits beats metering for steady, high PR volume.
+- **You want a per-review price that doesn't move with depth.** $1 covers a review of up to 25 files on Essentials, and a spending cap bounds the month, which suits teams that would otherwise route many PRs through Greptile's deeper tiers.
 - **You want review before the PR.** The IDE and CLI review surfaces are genuinely useful for catching issues pre-commit.
 
 ## When to pick Greptile
 
 - **Your bugs are cross-file bugs.** If postmortems keep saying "the change looked fine locally but broke a distant caller," Greptile's graph index targets exactly that failure class.
 - **You want the tool to prove it.** TREX writing and executing tests in a sandbox is the strongest verification story in this matchup.
-- **You're a small or spiky-volume team on GitHub/GitLab.** The free tier and per-credit model can be dramatically cheaper than per-seat billing.
+- **You're a small or spiky-volume team on GitHub/GitLab.** The free 50-credit tier can cover a month of Base reviews that would cost $1 each on CodeRabbit Essentials.
 - **You're an OSS project or early startup.** Free for qualifying non-commercial projects under an OSI-approved license; pre-Series A companies get free monthly credits for six months.
 
 ## When neither fits
@@ -138,4 +137,4 @@ In those cases, look at [Kodus](https://kodus.io) — open source (AGPLv3), buil
 
 ## Verdict
 
-Both tools are serious, and the loser in this comparison is anyone who picks based on a listicle instead of a trial. CodeRabbit is the safer default: more platforms, more surfaces, flat pricing, and a noise problem you can configure down. Greptile is the higher-variance pick: a genuinely deeper context model and sandbox-verified findings when it works, metered billing and confidence-weighted noise when it doesn't. [Run both against your hardest recent PRs](https://aicodereview.io/blog/your-two-ai-reviewers-found-132-things-they-agreed-on-27/) for two weeks — the tool that catches your actual bug class, on your actual codebase, wins. And if the dealbreaker is self-hosting, model control, or open source, the answer isn't either of them.
+Both tools are serious, and the loser in this comparison is anyone who picks based on a listicle instead of a trial. CodeRabbit is the safer default: more platforms, more surfaces, a per-review price that ignores depth, and a noise problem you can configure down. Greptile is the higher-variance pick: a genuinely deeper context model and sandbox-verified findings when it works, metered billing and confidence-weighted noise when it doesn't. [Run both against your hardest recent PRs](https://aicodereview.io/blog/your-two-ai-reviewers-found-132-things-they-agreed-on-27/) for two weeks — the tool that catches your actual bug class, on your actual codebase, wins. And if the dealbreaker is self-hosting, model control, or open source, the answer isn't either of them.

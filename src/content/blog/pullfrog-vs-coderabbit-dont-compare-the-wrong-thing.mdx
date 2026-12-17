@@ -10,7 +10,7 @@ faq:
   - q: "Who built Pullfrog and what does it run on?"
     a: "Colin McDonnell, who built Zod, described Pullfrog on InfoQ as a harness over OpenCode and Claude Code meant to be run in CI. It's a GitHub bot that runs AI agents inside your own GitHub Actions, triggered by PRs, issues, reviews, and CI events, with a purpose-built MCP server for git and GitHub operations, bash isolation, and a headless browser."
   - q: "How much does Pullfrog cost compared to CodeRabbit?"
-    a: "Pullfrog is free for personal accounts and public repos, and its Pro tier is a flat $30 a month for the whole organization with no per-run or per-seat billing, on top of bring-your-own-key model costs. CodeRabbit is the opposite: host-managed and priced per seat, serving around 17K customers across 6M repositories per its own landing page."
+    a: "Pullfrog is free for personal accounts and public repos, and its Pro tier is a flat $30 a month for the whole organization with no per-run or per-seat billing, on top of bring-your-own-key model costs. CodeRabbit is the opposite: host-managed and priced per review, serving around 17K customers across 6M repositories per its own landing page."
   - q: "How does Pullfrog protect credentials when agents run inside CI?"
     a: "It uses a short-lived GitHub App installation token that's revoked when the run completes, runs shell commands in an isolated subprocess that doesn't see sensitive environment variables, and routes GitHub operations through a dedicated MCP server that enforces permission checks so the agent can't push to protected branches or touch repos it shouldn't."
   - q: "What should you actually measure when comparing Pullfrog and CodeRabbit?"
@@ -25,7 +25,7 @@ I run these tools rather than trust their marketing, so here is how to actually 
 
 ## The category problem
 
-CodeRabbit markets itself as "AI-first pull request reviewer," an automated review layer that uses its own context and models and closes the loop with your coding agents. It pioneered the line-by-line AI review and the continuous-learning pattern. When you install it, the review is CodeRabbit's review. The quality is a product property, backed by a hosted stack that CodeRabbit controls and prices per seat for 17K customers across 6M repositories, per the [CodeRabbit landing page](https://www.coderabbit.ai/).
+CodeRabbit markets itself as "AI-first pull request reviewer," an automated review layer that uses its own context and models and closes the loop with your coding agents. It pioneered the line-by-line AI review and the continuous-learning pattern. When you install it, the review is CodeRabbit's review. The quality is a product property, backed by a hosted stack that CodeRabbit controls and prices per review for 17K customers across 6M repositories, per the [CodeRabbit landing page](https://www.coderabbit.ai/).
 
 Pullfrog is built differently. It is a GitHub bot that runs AI agents inside your own GitHub Actions, triggered by PRs, issues, reviews, and CI events. It brings a purpose-built MCP server for git and GitHub operations, bash isolation, and a headless browser. And it is bring-your-own-key in the literal sense, connecting any provider from Anthropic to OpenAI to Google to any OpenRouter route. Colin McDonnell, who built Zod, described it plainly on [InfoQ](https://www.infoq.com/news/2026/05/pullfrog-ai-github/): Pullfrog is a harness over OpenCode and Claude Code intended to be run in CI.
 
@@ -49,9 +49,9 @@ But do not over-read the boundary either. Running agents that create PRs, autofi
 
 ## The flat pricing story worth checking
 
-Pullfrog is free for personal accounts and public repos, and Pro is a flat $30 a month for the whole organization with no per-run or per-seat billing. In a market of per-developer pricing, that flat structure is notable, especially on top of BYOK across any provider. CodeRabbit is the opposite, host-managed, per-seat, value-tied to being a managed reviewer.
+Pullfrog is free for personal accounts and public repos, and Pro is a flat $30 a month for the whole organization with no per-run or per-seat billing. In a market of per-developer pricing, that flat structure is notable, especially on top of BYOK across any provider. CodeRabbit is the opposite, host-managed, billed per review, value-tied to being a managed reviewer.
 
-The trade is real. A flat, BYOK harness can be dramatically cheaper to run at team scale, but you are paying for orchestration, not model access. The model cost is on your key, and heavy agentic runs that spin up headless browsers and iterate on CI can burn tokens fast. A hosted reviewer that wraps model cost into the seat price gives you a stable bill in exchange for less control. Neither is universally better; they answer different cost questions.
+The trade is real. A flat, BYOK harness can be dramatically cheaper to run at team scale, but you are paying for orchestration, not model access. The model cost is on your key, and heavy agentic runs that spin up headless browsers and iterate on CI can burn tokens fast. A hosted reviewer that wraps model cost into a per-review price gives you one known unit to budget in exchange for less control. Neither is universally better; they answer different cost questions.
 
 ## What a real Pullfrog-vs-CodeRabbit eval should measure
 
