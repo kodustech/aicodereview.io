@@ -7,7 +7,7 @@ category: "alternatives"
 tags: ["coderabbit", "alternatives", "ai-code-review", "pricing", "self-hosted", "open-source"]
 faq:
   - q: "Why do teams switch away from CodeRabbit?"
-    a: "The three complaints that come up most are comment noise (nitpicks that bury real findings), pricing changes (the Lite and Pro Legacy plans were retired in June 2026; the lineup is now Essentials at $24/dev/month annual, Team at $48, and a newer Advanced tier at $72), and the fact that self-hosting is only available on the custom-priced Enterprise tier. Teams that need model control (BYOK) also can't get it on standard SaaS plans."
+    a: "The three complaints that come up most are comment noise (nitpicks that bury real findings), pricing changes (paid plans now bill per review, $1 for up to 25 files on Essentials and $3 for up to 50 on Advanced, with every re-review counted separately), and the fact that self-hosting is only available on the custom-priced Enterprise tier. Teams that need model control (BYOK) also can't get it on standard SaaS plans."
   - q: "What is the best open-source CodeRabbit alternative?"
     a: "Kodus (AGPLv3) and PR-Agent (MIT, community-maintained) are the two serious open-source options. Kodus is a full review platform with plain-language rules, BYOK, and self-hosting via Docker Compose or Helm. PR-Agent is a leaner command-driven tool you run with your own API keys. Pick Kodus if you want a product, PR-Agent if you want a building block."
   - q: "Is there a free CodeRabbit alternative?"
@@ -19,7 +19,7 @@ faq:
   - q: "Which tools support GitLab, Bitbucket, or Azure DevOps?"
     a: "Kodus supports GitHub, GitLab, Bitbucket, Azure Repos, and Forgejo. PR-Agent covers GitHub, GitLab, Bitbucket, Azure DevOps, and Gitea. Cursor BugBot covers GitHub, GitLab, Bitbucket, and Azure DevOps Services. Greptile supports GitHub, GitLab, Bitbucket and Gitea. Graphite and Copilot code review are GitHub-centric."
   - q: "How much does AI code review cost per developer in 2026?"
-    a: "Roughly $10-72 per developer per month for SaaS seats, or $1-2 per review on usage-based models. As of October 2026: Copilot from $10, Graphite $20-40, CodeRabbit $24-72 across four tiers, Qodo around $30/month base plus credits, BugBot around $1.00-1.50 per run (bundled only from Cursor's $30/month Premium plan). Greptile dropped its $30/seat base fee for pure usage billing at $1/credit. Self-hosted open-source tools cost infrastructure plus LLM tokens at provider list price."
+    a: "Roughly $10-40 per developer per month for SaaS seats, or $1-3 per review on usage-based models. As of October 2026: Copilot from $10, Graphite $20-40, CodeRabbit $1 per review of up to 25 files ($3 for up to 50 on Advanced), Qodo around $30/month base plus credits, BugBot around $1.00-1.50 per run (bundled only from Cursor's $30/month Premium plan). Greptile dropped its $30/seat base fee for pure usage billing at $1/credit. Self-hosted open-source tools cost infrastructure plus LLM tokens at provider list price."
 ---
 
 If CodeRabbit's comment noise, plan churn, or Enterprise-only self-hosting has you shopping around, you have genuinely good options in 2026: Kodus if you want open source, self-hosting, and model control; Greptile if you want the deepest codebase context; Cursor BugBot if you only want bugs flagged; and Copilot, Qodo, Graphite, or Panto for more specific situations. All pricing and feature claims below were re-verified against vendor pages as of October 2026 — no benchmark theater, no affiliate spin.
@@ -36,19 +36,18 @@ To CodeRabbit's credit, it has responded — review profiles, path filters, and 
 
 ### 2. Pricing and plan churn
 
-CodeRabbit retired its Lite and Pro Legacy plans on June 8, 2026 ([announcement](https://kb.coderabbit.ai/articles/2508018126-sunset-of-lite-and-pro-legacy-subscription-plans)), and has since renamed its remaining tiers and added a fourth. As of October 2026, [the lineup](https://www.coderabbit.ai/pricing) is:
+CodeRabbit bills its paid plans per review, in a unit it calls the Carrot (1 Carrot = $1). As of December 2026, [the lineup](https://www.coderabbit.ai/pricing) is:
 
-- **Free** — scoped to public/open-source repos: PR summarization, IDE/CLI reviews, and a 14-day trial of the paid tiers.
-- **Essentials** (formerly Pro) — $24/dev/month billed annually ($30 monthly). Linters/SAST, Jira and Linear integration, agentic chat, analytics.
-- **Team** (formerly Pro Plus) — $48/dev/month billed annually ($60 monthly). Adds pre-merge checks, unit test generation, merge conflict resolution.
-- **Advanced** — $72/dev/month, a newer tier above Team.
-- **Enterprise** — custom pricing. SSO, RBAC, audit logs, API access, and self-hosting.
+- **Free.** Unlimited public and private repos, PR summaries, and reviews in the VS Code extension and CLI. Open-source projects get free access on public repos.
+- **Essentials.** $1 per review of up to 25 files, with core reviews, Triage, and Explain.
+- **Advanced.** $3 per review of up to 50 files. Adds CodeRabbit Secure: PR security review with merge blocking, Blast Radius, and an Attack Surface Map.
+- **Enterprise.** Custom pricing. 100 files per review, SSO, audit logs, custom roles, and self-hosting.
 
-Note the fine print: each tier carries hourly review-rate limits — 5/8/10/12 reviewed PRs per developer per hour across Essentials/Team/Advanced/Enterprise — plus a $0.25-per-reviewed-file overage charge above that, capped at whatever an admin sets. For teams that batch-merge or run monorepos with high PR volume, those caps matter. And if you were on Lite at its old price point, your renewal math changed whether you wanted it to or not.
+Note the fine print: a review that runs past the file block counts as another review, partial blocks included, so a 26-file PR on Essentials is two reviews and costs $2. Reviews over 500 files are skipped. Every re-review counts separately, and automatic reviews pause after five reviewed pushes by default unless an admin changes that. There's no per-developer hourly limit, and admins can set spending caps. CodeRabbit Agent and Deep Scan draw from the same Carrot balance, at a cost that varies by task. For teams that batch-merge or run monorepos with high PR volume, file count and push count now set the bill.
 
 ### 3. Self-hosting is Enterprise-only
 
-If compliance, data residency, or plain institutional caution means PR diffs can't leave your infrastructure, CodeRabbit requires the custom-priced Enterprise tier. There's no self-hosted option at $24 or $48. For a 10-person team with a hard data requirement, that's a non-starter — which is exactly the gap [self-hosted AI code review tools](/blog/self-hosted-ai-code-review) exist to fill.
+If compliance, data residency, or plain institutional caution means PR diffs can't leave your infrastructure, CodeRabbit requires the custom-priced Enterprise tier. There's no self-hosted option on Essentials or Advanced. For a 10-person team with a hard data requirement, that's a non-starter — which is exactly the gap [self-hosted AI code review tools](/blog/self-hosted-ai-code-review) exist to fill.
 
 ### 4. No model control
 
@@ -213,7 +212,7 @@ Re-verified against vendor pages, October 2026:
 
 | Tool | Entry price | Self-hosting | BYOK / model choice | Git platforms | Open source |
 |---|---|---|---|---|---|
-| **CodeRabbit** | $24/dev/mo (annual, Essentials) | Enterprise only | No | GitHub, GitLab, Azure DevOps, Bitbucket | No |
+| **CodeRabbit** | $1/review (Essentials, up to 25 files) | Enterprise only | No | GitHub, GitLab, Azure DevOps, Bitbucket | No |
 | **Kodus** | Free (self-host) | Yes, any plan (Docker/Helm) | Yes, every plan | GitHub, GitLab, Bitbucket, Azure Repos, Forgejo | AGPLv3 |
 | **Greptile** | Free (50 credits); then $1/credit, no seat fee | Enterprise only | No | GitHub, GitLab | No |
 | **Qodo / PR-Agent** | Free (PR-Agent); $30/mo + credits | PR-Agent: yes; platform: enterprise | PR-Agent: yes | GitHub, GitLab, Bitbucket, Azure DevOps, Gitea | PR-Agent: MIT |
@@ -228,7 +227,7 @@ Cut through it with three questions:
 
 1. **Can your code leave your infrastructure?** If no: Kodus or PR-Agent today, or enterprise negotiations with Greptile, Qodo, or Panto. Everyone else is out, including CodeRabbit below Enterprise.
 2. **Do you want a reviewer or a bug detector?** Full-review platforms (Kodus, CodeRabbit, Greptile, Qodo) summarize, enforce standards, and flag issues. BugBot and Copilot's Lite mode are narrower by design. Narrower is quieter; broader is more leverage *if* you configure it.
-3. **Per-seat or per-review?** High PR volume favors flat seats (CodeRabbit, Graphite Team) or self-hosted BYOK where you pay raw token costs. Low volume favors usage-based (BugBot, Greptile overage, Qodo credits).
+3. **Per-seat or per-review?** High PR volume favors flat seats (Graphite Team) or self-hosted BYOK where you pay raw token costs. Low volume favors usage-based (BugBot, CodeRabbit, Greptile overage, Qodo credits).
 
 Then run a two-week trial against your five gnarliest recent PRs — the ones with the subtle bug that shipped. A tool that catches those and stays quiet otherwise is worth paying for; grade it with our [assessment](/assessment) if you want a structured scorecard. For the broader field beyond CodeRabbit's direct competitors, see our [best AI code review tools](/blog/best-ai-code-review-tools) roundup.
 

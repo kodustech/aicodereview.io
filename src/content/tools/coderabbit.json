@@ -5,7 +5,7 @@
   "category": "ai-pr-review",
   "openSource": false,
   "license": "Proprietary",
-  "pricing": "Free (unlimited public and private repos, PR summaries only; reviews in IDE/CLI); Essentials $24/dev/mo (annual, $30 monthly); Team $48/dev/mo (annual, $60 monthly); Advanced $72/dev/mo; Enterprise custom. Rate limits 5/8/10/12 reviewed PRs/dev/hour by tier, plus $0.25/file overage with an admin-set cap",
+  "pricing": "Usage-based, billed in Carrots (1 Carrot = $1). Free (unlimited public and private repos, PR summaries; reviews in the VS Code extension and CLI); Essentials $1 per review of up to 25 files; Advanced $3 per review of up to 50 files, adds CodeRabbit Secure; Enterprise custom (100 files per review). Reviews over the file block count as another review; every re-review counts separately; admins can set spending caps",
   "pricingUrl": "https://www.coderabbit.ai/pricing",
   "selfHosted": "enterprise-only",
   "selfHostedNote": "Self-hosted deployment on custom-priced Enterprise; docs cite availability for orgs with 500+ seats, connecting to your own LLM provider.",
@@ -16,7 +16,7 @@
     "azure-devops"
   ],
   "modelControl": "Fixed vendor models; no BYOK on standard plans (own LLM provider only on self-hosted Enterprise)",
-  "lastVerified": "2026-10-21",
+  "lastVerified": "2026-12-17",
   "standards": {
     "01-multi-dimensional-context": {
       "status": "partial",
@@ -44,7 +44,7 @@
     },
     "07-economic-transparency": {
       "status": "no",
-      "note": "No BYOK or model choice on standard plans; model costs bundled into seat price."
+      "note": "No BYOK or model choice on standard plans; model costs bundled into the per-review price."
     },
     "08-actionability": {
       "status": "yes",
@@ -66,6 +66,6 @@
     "ai-code-review-statistics",
     "what-is-ai-code-review"
   ],
-  "startingPrice": "$24/dev/mo",
+  "startingPrice": "$1/review",
   "freeTier": "limited"
 }

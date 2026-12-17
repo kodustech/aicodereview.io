@@ -8,7 +8,7 @@ faq:
   - q: "Is Greptile's $1 per credit comparable to a seat price?"
     a: "Only after you model the tier mix. Base is 1 credit, Plus is 3, Apex is 10, TREX adds 3 per run, and CLI reviews default to Base. Effective cost is the sum of credits across your PRs, not the headline rate."
   - q: "Which Greptile alternative is cheapest?"
-    a: "It depends on volume. Copilot code review is bundled on GitHub, Bugbot runs about $1.00 to $1.50 per review, CodeRabbit is $24 per user per month flat, and Kodus is $10 per developer per month plus provider tokens. At low PR volume usage-based tools win; at steady high volume the flat seat does."
+    a: "It depends on volume. Copilot code review is bundled on GitHub, Bugbot runs about $1.00 to $1.50 per review, CodeRabbit is $1 per review of up to 25 files, and Kodus is $10 per developer per month plus provider tokens. At low PR volume usage-based tools win; at steady high volume the flat seat does."
   - q: "Does Greptile really read my whole codebase?"
     a: "It indexes it. The graph index lets review agents assess how a change affects code outside the diff, and cross-repo context is configurable. Precision still depends on your strictness and comment-type settings."
   - q: "Can I self-host Greptile?"
@@ -17,13 +17,13 @@ faq:
 
 ## The two numbers in every comparison table aren't the same unit
 
-Greptile's page says $1 per credit, no seat fees. CodeRabbit's says $24 per user per month. Put those in the same row of a listicle and you have a table that looks clean and answers nothing, because a Greptile credit is not a review.
+Greptile's page says $1 per credit, no seat fees. CodeRabbit's says $1 per review. Put those in the same row of a listicle and you have a table that looks clean and answers nothing, because a Greptile credit is not a review.
 
 Greptile's own docs define the review tier as the depth knob: Base costs 1 credit, Plus costs 3, Apex costs 10, and Auto picks a tier per PR from size, risk, and complexity, with you paying for whichever tier ran. TREX, the runtime-validation feature, adds 3 credits per run on top of the review. CLI reviews ignore your configured tier entirely and run at Base unless you pass `--plus` or `--apex`.
 
-Then read the recommendations on the same page. Greptile suggests defaulting to Auto, adding a rule that forces Apex on PRs targeting your production branch, and a second rule forcing Apex on PRs with more than 30 files changed. A team that follows that advice pays 10 credits, so $10, on every PR into main. Forty such PRs a month is $400 before TREX and before anything that lands on a feature branch. The same team reading the CodeRabbit column sees "$24 per user" and concludes Greptile is cheaper. At 30 developers, CodeRabbit is $720 flat.
+Then read the recommendations on the same page. Greptile suggests defaulting to Auto, adding a rule that forces Apex on PRs targeting your production branch, and a second rule forcing Apex on PRs with more than 30 files changed. A team that follows that advice pays 10 credits, so $10, on every PR into main. Forty such PRs a month is $400 before TREX and before anything that lands on a feature branch. The same team reading the CodeRabbit column sees "$1 per review" and concludes the two cost the same. On CodeRabbit Essentials those forty PRs cost $40 if each has 25 files or fewer, and a PR that trips the 30-file rule counts as at least two reviews there, so $2 or more.
 
-Neither number is wrong. They just measure different things: one is a per-event price that varies 10x by policy, the other is a flat rate that doesn't move with volume. So the first question when shopping alternatives isn't which tool reviews better. It's what your tier mix would look like, and what the flat-rate alternative costs at your actual volume. That framing runs through everything below.
+Neither number is wrong. They just measure different things: one is a per-event price that varies 10x by policy, the other is a per-review price that moves with file count and re-reviews. So the first question when shopping alternatives isn't which tool reviews better. It's what your tier mix would look like, and what each alternative costs at your actual volume. That framing runs through everything below.
 
 ## What you'd actually be replacing
 
@@ -53,7 +53,7 @@ He's also blunt about Kodus, which he tested in the same run: Kodus and Mjolnir 
 
 ## The alternatives, sorted by what they buy you
 
-**CodeRabbit** is the breadth play: review on GitHub, GitLab, Azure DevOps, and Bitbucket, linters and SAST bundled, pre-merge checks, and a Triage queue that ranks open PRs across repos by risk and value. As of October 2026 the lineup is Essentials at $24 per user per month annual, Team at $48, Advanced at $72. Essentials includes 5 reviews per developer per hour with consumption available above that if you set budget caps. Flat per-seat pricing is the feature here: cost doesn't move when review volume doubles. We went through the [head-to-head against Greptile](https://aicodereview.io/blog/coderabbit-vs-greptile/) and the [wider alternatives list](https://aicodereview.io/blog/coderabbit-alternatives/) if you want the feature-by-feature version.
+**CodeRabbit** is the breadth play: review on GitHub, GitLab, Azure DevOps, and Bitbucket, linters and SAST bundled, pre-merge checks, and a Triage queue that ranks open PRs across repos by risk and value. As of December 2026 the lineup is Essentials at $1 per review of up to 25 files and Advanced at $3 per review of up to 50, with Enterprise by quote. A review past the file block counts as another review, every re-review counts separately, and admins can set spending caps. A fixed price per file block is the feature here: you can work out a PR's cost from its file count and its number of pushes. We went through the [head-to-head against Greptile](https://aicodereview.io/blog/coderabbit-vs-greptile/) and the [wider alternatives list](https://aicodereview.io/blog/coderabbit-alternatives/) if you want the feature-by-feature version.
 
 **Cursor Bugbot** is the narrow one. It hunts bugs and says so. Cursor's own FAQ puts the average review at $1.00 to $1.50 depending on PR size, billed as usage on Individual and Teams plans rather than a separate subscription, and its page claims more than 70% of flags get resolved before merge. Narrow scope is why teams report low noise with it, and also why it won't cover standards or architecture.
 
@@ -73,13 +73,13 @@ Then measure the thing the listicles skip. Take the two tools you're actually co
 
 Measure review state separately from comment volume. A reviewer that can only comment never satisfies branch protection, no matter how good its findings are, and a reviewer that can approve means you have to set a risk cap and decide which changes are allowed through without a human. Those are different operational decisions with different failure modes, and a comment count won't tell you which one you have. We hit the same wall [measuring where PR wait time actually sits](https://aicodereview.io/blog/where-pr-wait-time-actually-sits-after-you-add-an-ai-reviewer/) after adding a bot.
 
-And price the mix before you price the tool. Write down how many PRs you'd send to each tier, multiply, and compare that number to the flat seat price at your headcount. Greptile's own recommended rules are the reason this matters: Apex on production and Apex on large PRs turns a $1 credit into $10 on exactly the PRs you care most about. If you want the longer version of why per-PR prices behave like this, [cost per PR is a distribution](https://aicodereview.io/blog/ai-code-review-cost-per-pr-is-a-distribution-not-a-price/), not a price.
+And price the mix before you price the tool. Write down how many PRs you'd send to each tier, multiply, and compare that number to what the same PRs cost on the alternative, per review or per seat at your headcount. Greptile's own recommended rules are the reason this matters: Apex on production and Apex on large PRs turns a $1 credit into $10 on exactly the PRs you care most about. If you want the longer version of why per-PR prices behave like this, [cost per PR is a distribution](https://aicodereview.io/blog/ai-code-review-cost-per-pr-is-a-distribution-not-a-price/), not a price.
 
 ## What I'd pick, by situation
 
 If you're GitHub-only and want a cheap second pass, Copilot code review costs nothing extra on a plan you already have and won't gate anything.
 
-If you're on four git hosts and want predictable spend, CodeRabbit's flat seat is the whole argument, and $24 buys a lot of volume independence.
+If you're on four git hosts and want spend you can predict per PR, CodeRabbit's per-review price is the whole argument: $1 covers a review of up to 25 files, and a spending cap bounds the month.
 
 If you're on GitHub or GitLab, your repos are split, and you'll actually tune the config, Greptile's index is still the deepest context play. Budget the tier mix honestly before signing.
 
@@ -95,7 +95,7 @@ If your eval shows the marginal recall is real, the cheapest upgrade is a second
 Only after you model the tier mix. Base is 1 credit, Plus is 3, Apex is 10, TREX adds 3 per run, and CLI reviews default to Base. Effective cost is the sum of credits across your PRs, not the headline rate.
 
 **Which Greptile alternative is cheapest?**
-It depends on volume, and that's the point. Copilot code review is bundled on GitHub. Bugbot runs about $1.00 to $1.50 per review. CodeRabbit is $24 per user per month flat. Kodus is $10 per developer per month plus provider tokens. At low PR volume the usage-based tools win; at steady high volume the flat seat does.
+It depends on volume, and that's the point. Copilot code review is bundled on GitHub. Bugbot runs about $1.00 to $1.50 per review. CodeRabbit is $1 per review of up to 25 files. Kodus is $10 per developer per month plus provider tokens. At low PR volume the usage-based tools win; at steady high volume the flat seat does.
 
 **Does Greptile really read my whole codebase?**
 It indexes it. The graph index lets review agents assess how a change affects code outside the diff, and cross-repo context is configurable. Indexing is a retrieval mechanism, so precision still depends on your strictness and comment-type settings.

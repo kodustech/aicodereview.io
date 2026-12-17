@@ -41,7 +41,7 @@ For a terminal theme, licensing is philosophy. For an AI code reviewer, it's ope
 
 - **Your code is the input.** A code reviewer reads every diff your team produces — arguably your most sensitive IP stream. With a closed SaaS you're trusting a privacy policy; with self-hosted open source, the code path is inspectable and the data never has to leave your network. This is the whole argument of our [self-hosted AI code review guide](/blog/self-hosted-ai-code-review).
 - **You can audit the reviewer's judgment.** Review quality depends on what context the tool assembles and what it asks the model — see [multi-dimensional context](/standards/01-multi-dimensional-context). In an open tool, the prompts and context pipeline are readable code. In a closed tool, they're a black box that changes without notice.
-- **BYOK economics.** Open tools let you bring your own model keys, paying providers at list price with no markup, and swapping models as the frontier moves. Closed per-seat pricing bundles model costs opaquely — you can't see what you're actually paying for inference.
+- **BYOK economics.** Open tools let you bring your own model keys, paying providers at list price with no markup, and swapping models as the frontier moves. Closed tools bundle model costs into their price opaquely — you can't see what you're actually paying for inference.
 - **No rug-pulls.** Pricing on closed tools moved a lot in 2026 (Cursor's BugBot switched from $40/seat to usage-based billing; GitHub Copilot moved to metered credits). An AGPL or MIT tool can change its pricing too — but the version you run today is yours forever.
 
 If you're still weighing whether AI review belongs in your pipeline at all, start with [what AI code review is](/blog/what-is-ai-code-review) and how it [differs from static analysis](/blog/ai-code-review-vs-static-analysis).
@@ -102,19 +102,19 @@ This distinction gets blurred constantly, so let's be precise. CodeRabbit, Grept
 
 But self-hosting a closed binary gives you data locality, not transparency. You still can't read the context pipeline, audit the prompts, patch a bug yourself, or keep running the current version if the vendor changes terms. You also can't try before the sales call — every one of those self-hosted options is gated behind "contact us." The open-source difference is that `docker compose up` is the trial. We keep a fuller comparison of the closed tools in our [CodeRabbit alternatives](/blog/coderabbit-alternatives) breakdown and the [best AI code review tools](/blog/best-ai-code-review-tools) roundup.
 
-Where closed SaaS honestly wins: polish and ops. CodeRabbit's onboarding is smoother than any self-hosted install; hosted tools own uptime, scaling, and model-vendor churn for you; and per-seat billing is easier to get through procurement than "platform fee plus metered tokens." If nobody on your team wants to own a deployment, that's a legitimate reason to pay for closed SaaS — pick it with eyes open, not because a vendor's "open" marketing blurred the line.
+Where closed SaaS honestly wins: polish and ops. CodeRabbit's onboarding is smoother than any self-hosted install; hosted tools own uptime, scaling, and model-vendor churn for you; and a single vendor invoice is easier to get through procurement than "platform fee plus metered tokens." If nobody on your team wants to own a deployment, that's a legitimate reason to pay for closed SaaS — pick it with eyes open, not because a vendor's "open" marketing blurred the line.
 
-## The cost math: BYOK vs per-seat
+## The cost math: BYOK vs bundled pricing
 
 Concrete numbers for a 30-developer team, using prices verified in August 2026:
 
-- **CodeRabbit:** $24/user/month on the entry paid tier → $720/month ($1,440 one tier up), model costs bundled and invisible.
+- **CodeRabbit:** $1 per review of up to 25 files on Essentials ($3 per review of up to 50 files on Advanced), model costs bundled and invisible. Headcount doesn't set the bill, PR volume does: if each of the 30 developers merges 15 PRs a month of 25 files or fewer and each gets one review, that's 450 × $1 = $450/month, and every re-review or extra 25-file block adds another $1.
 - **Greptile:** no seat fee; every review spends prepaid credits at $1 each, so the bill follows review volume and depth.
 - **Kodus self-hosted (Community):** $0 platform + your tokens. Kodus's own published estimates for a 30-dev team: roughly $570/month on Claude Sonnet 4.5 down to about $345/month on Gemini Flash — visible, tunable line items.
-- **Kodus cloud (Teams):** $10/dev → $300/month + the same token costs, still landing near or below the closed per-seat tools with model choice included.
+- **Kodus cloud (Teams):** $10/dev → $300/month + the same token costs, a flat seat with model choice included.
 - **PR-Agent / ai-review self-hosted:** $0 platform + tokens; on a cheap model, plausibly the cheapest functional setup, minus the platform features.
 
-The structural point matters more than any single number: under BYOK, your two cost levers — which model, how much context — are in your hands, and dropping to a cheaper model for routine PRs is a config change. Under per-seat SaaS, the lever belongs to the vendor. Neither is automatically cheaper at every scale, but only one of them lets you do the arithmetic yourself.
+The structural point matters more than any single number: under BYOK, your two cost levers — which model, how much context — are in your hands, and dropping to a cheaper model for routine PRs is a config change. Under bundled SaaS pricing, the lever belongs to the vendor. Neither is automatically cheaper at every scale, but only one of them lets you do the arithmetic yourself.
 
 ## What self-hosting actually involves
 

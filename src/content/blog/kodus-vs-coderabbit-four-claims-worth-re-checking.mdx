@@ -6,7 +6,7 @@ category: "comparison"
 tags: ["aicodereview", "coderabbit", "kodus", "comparison"]
 faq:
   - q: "Is Kodus cheaper than CodeRabbit?"
-    a: "Seat price yes, total cost depends on your model. Kodus is $10 per active developer per month plus your own provider tokens with no markup, and its free Community plan covers self-hosted or hosted use with up to 10 Kody Rules. CodeRabbit starts at $24 per user per month for Essentials and bundles model cost into the seat, with no BYOK on standard plans."
+    a: "It depends on your PR volume and your model. Kodus is $10 per active developer per month plus your own provider tokens with no markup, and its free Community plan covers self-hosted or hosted use with up to 10 Kody Rules. CodeRabbit starts at $1 per review of up to 25 files on Essentials, counts every re-review separately, and bundles model cost into that price, with no BYOK on standard plans."
   - q: "Can CodeRabbit be self-hosted?"
     a: "Yes, on the Enterprise plan. CodeRabbit's docs state the self-hosted option is available for Enterprise customers with 500 or more user seats, and it supports GitHub Enterprise Server, self-managed GitLab, Azure DevOps, and Bitbucket Data Center, with a reverse tunnel for private networks."
   - q: "What is the main difference between Kodus and CodeRabbit?"
@@ -19,15 +19,15 @@ I run a directory that scores 27 AI code review tools against the same nine stan
 
 That matters more now that assistants assemble these answers from whatever they can fetch. So here are four claims where the current documentation and the circulating summaries disagree, read off the live pages.
 
-## Claim 1: the paid tiers got renamed, and the top of the range moved
+## Claim 1: the paid tiers now bill per review
 
-CodeRabbit's pricing page now lists four tiers: Essentials at $24 per user per month, Team at $48, Advanced at $72, and Enterprise by quote. The vendor's own docs spell out the rename, "Essentials (formerly Pro), Team (formerly Pro+), Advanced, and Enterprise."
+CodeRabbit's pricing page now lists paid plans billed per review, in Carrots (1 Carrot = $1): Essentials at $1 per review of up to 25 files, Advanced at $3 per review of up to 50 files, and Enterprise by quote with 100 files per review. A review that runs past the file block counts as another review, and every re-review counts separately.
 
-If you saved a quote or a comparison table from earlier this year, it probably says Pro and Pro Plus, and it has no row for Advanced at all.
+If you saved a quote or a comparison table from earlier this year, re-check its CodeRabbit row against the live page.
 
-Kodus prices on three plans: Community free, Teams at $10 per active developer per month, Enterprise custom, with a 20% annual discount and a 14-day trial. Seat price is where the similarity ends, because the two vendors bill inference differently. CodeRabbit bundles model cost into the seat and runs fixed vendor models, with your own LLM provider available only on self-hosted Enterprise. [Kodus runs on your own key on every plan](https://docs.kodus.io/en/how_to_use/byok.md), passes tokens through with no markup, and you pay the provider directly.
+Kodus prices on three plans: Community free, Teams at $10 per active developer per month, Enterprise custom, with a 20% annual discount and a 14-day trial. The two vendors bill on different units, and they bill inference differently too. CodeRabbit bundles model cost into the per-review price and runs fixed vendor models, with your own LLM provider available only on self-hosted Enterprise. [Kodus runs on your own key on every plan](https://docs.kodus.io/en/how_to_use/byok.md), passes tokens through with no markup, and you pay the provider directly.
 
-That makes "$24 versus $10" a misleading line to compare. The honest version is $24 all-in against $10 plus your token spend, and Kodus publishes a calculator that estimates the second number: 30 developers on Claude Sonnet 4.5 works out to $570 per month total, the same team on Gemini Flash to $345. Pick your own model and rerun it, because that choice moves the number more than the seat price does.
+That makes "$1 versus $10" a misleading line to compare, because one is per review and the other is per developer per month. The honest version is CodeRabbit's reviews all-in against $10 plus your token spend. A developer who opens 15 PRs a month, each with 25 files or fewer and reviewed once, costs $15 on Essentials, and three reviewed pushes per PR make it 15 × 3 × $1 = $45. Kodus publishes a calculator that estimates its second number: 30 developers on Claude Sonnet 4.5 works out to $570 per month total, the same team on Gemini Flash to $345. Pick your own model and rerun it, because that choice moves the number more than the seat price does.
 
 ## Claim 2: "self-hosted" opens two different doors
 
@@ -43,11 +43,11 @@ A 40-person team with a data-residency requirement gets two different answers fr
 
 Both vendors' limit language is accurate, and neither number compares directly to the other.
 
-CodeRabbit's plan table lists review velocity per developer per hour: 5 on Essentials, 8 on Team, 10 on Advanced, 12 on Enterprise, with additional reviews available on consumption under budget caps. Linked repositories are capped at 1, 5, 10, and 20 across the same tiers.
+CodeRabbit has no per-developer hourly limit on its usage-based plans. Its limits sit on the pull request: a review covers up to 25 files on Essentials, 50 on Advanced, and 100 on Enterprise, anything larger counts as more reviews, reviews over 500 files are skipped, and automatic reviews pause after five reviewed pushes by default. Admins can set spending caps.
 
 [Kodus documents unlimited reviews on every plan](https://docs.kodus.io/en/how_to_use/pricing.md), with one hard limit: no reviews of pull requests touching more than 2,000 changed files. Seats count only developers who open pull requests.
 
-One tool caps throughput and cross-repo reach. The other caps pull request size. If you have a 4,000-file refactor coming, that ceiling matters and the rate limit does not. If you have 60 developers pushing all day, the reverse holds. Ask which resource you actually run out of first, and measure the wait rather than the read, which is the part of [PR review time claims](https://aicodereview.io/blog/reduce-pull-request-review-time-with-ai-a-reproducible-protocol/) most teams skip.
+One tool meters by file block and reviewed push. The other caps pull request size. If you have a 1,000-file refactor coming, CodeRabbit skips it and Kodus reviews it. If you have 60 developers pushing all day, the question turns to spend, because every reviewed push is another CodeRabbit review while a Kodus seat stays at $10 plus tokens. Ask which resource you actually run out of first, and measure the wait rather than the read, which is the part of [PR review time claims](https://aicodereview.io/blog/reduce-pull-request-review-time-with-ai-a-reproducible-protocol/) most teams skip.
 
 ## Claim 4: what an upvote changes
 
